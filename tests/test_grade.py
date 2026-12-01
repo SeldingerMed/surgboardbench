@@ -91,6 +91,35 @@ class TestGradeRun(unittest.TestCase):
             self.assertEqual(Refuse.calls, 1)
         srv.shutdown(); srv.server_close()
 
+    def test_resume_regrades_changed_answer_or_rubric(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp); run = tiny_split(tmp)
+            a = type("A", (), {"out": str(tmp / "g"), "api_key_env": "NONE", "api_base": "http://x", "grader_model": "m"})()
+            g = G.Grader(a)
+            replies = []
+            def fake_call(msgs, budget, ids=("K01.1.1", "K01.1.2", "K01.1.3")):
+                replies.append(1)
+                return json.dumps({"criteria": [{"id": i, "met": False, "quote": ""} for i in ids]}), {}
+            g.call = fake_call
+            turn = dict(TURN, turn=1, images=[])
+            rub = json.loads((tmp / "rubrics" / "K01-1.json").read_text())
+            rec = {"answer": "Volvulus.", "finish_reason": "stop", "request_sha256": "r"}
+            g.item("M00000001", "K01-1", turn, rub, rec); g.item("M00000001", "K01-1", turn, rub, rec)
+            self.assertEqual(len(replies), 1)                       # unchanged: reused
+            g.item("M00000001", "K01-1", turn, rub, dict(rec, answer="Something else."))
+            self.assertEqual(len(replies), 2)                       # same request, new answer: regraded
+            rub2 = json.loads(json.dumps(rub)); rub2["criteria"][0]["credit_if"] = "Names midgut volvulus."
+            g.item("M00000001", "K01-1", turn, rub2, dict(rec, answer="Something else."))
+            self.assertEqual(len(replies), 3)                       # rubric changed: regraded
+            self.assertTrue(any((tmp / "g" / "items-superseded").rglob("*.json")))
+
+    def test_duplicate_run_names_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp); run = tiny_split(tmp)
+            other = tmp / "x" / run.name; other.mkdir(parents=True)
+            with self.assertRaises(SystemExit):
+                G.main(["collect", "--bundle", str(tmp / "bundle"), "--out", str(tmp / "g"), str(run), str(other)])
+
     def test_collect_refuses_incomplete_run(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp); run = tiny_split(tmp)

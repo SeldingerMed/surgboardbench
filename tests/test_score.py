@@ -21,6 +21,10 @@ class TestScore(unittest.TestCase):
         with self.assertRaises(ValueError):
             S.case_scores(crit)
 
+    def test_malformed_id_rejected(self):
+        with self.assertRaises(ValueError):
+            S.case_scores({"bogus": True})
+
     def test_leaderboard_reproduces_from_published_grades(self):
         res = S.score(S.load_grades(ROOT / "results" / "grades"))
         lb = json.loads((ROOT / "results" / "leaderboard.json").read_text())

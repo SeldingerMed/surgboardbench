@@ -128,6 +128,8 @@ def frame_quality(thumbs: list[np.ndarray]) -> dict:
 
 def select_frames(times: list[float], dur: float, K: int, bad: set[int]) -> list[dict]:
     n = len(times)
+    if K > n:
+        raise ValueError(f"clip has {n} frames, fewer than the {K} distinct stills requested")
     chosen, out = set(), []
     for i in range(K):
         target = (i + 0.5) / K * dur

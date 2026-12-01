@@ -149,12 +149,17 @@ class Grader:
         if self.stop.is_set(): return {"status": "stopped"}
         item = self.out / "items" / blind / f"{tid}.json"
         grader = f"{self.a.api_base}:{self.a.grader_model}"
+        ans = final_answer(rec)
         if item.exists():
             d = json.loads(item.read_text())
             if d.get("system_sha256") != hs(SYSTEM.encode()): raise SystemExit(f"{item} used a different grader prompt")
-            if d.get("record_request_sha256") == rec.get("request_sha256") and d.get("status") in ("graded", "no_final_answer"):
-                return d
-        ans = final_answer(rec)
+            same = (d.get("status") in ("graded", "no_final_answer")
+                    and d.get("answer_sha256") == (hs(ans.encode()) if ans is not None else None)
+                    and (ans is None or d.get("prompt_sha256") == hs(user_prompt(turn, rubric, ans)[0].encode())))
+            if same: return d
+            # the answer or the rubric changed since this grade: keep the old grade aside and grade again
+            old = self.out / "items-superseded" / blind / f"{tid}.{(d.get('answer_sha256') or 'none')[:12]}.json"
+            old.parent.mkdir(parents=True, exist_ok=True); os.replace(item, old)
         base = {"schema": GRADER_VERSION, "blind_id": blind, "case": turn["case"], "turn": turn["turn"],
                 "record_request_sha256": rec.get("request_sha256"), "grader": grader, "system_sha256": hs(SYSTEM.encode())}
         if ans is None:
@@ -202,7 +207,14 @@ def turn_ids(manifest):
     return [f"{c}-{t}" for c in cs for t in (1, 2, 3, 4)]
 
 
+def unique_runs(runs):
+    names = [Path(d).name for d in runs]
+    dup = sorted({n for n in names if names.count(n) > 1})
+    if dup: raise SystemExit(f"run directories must have distinct names (they become the model names): {dup}")
+
+
 def cmd_grade(a):
+    unique_runs(a.runs)
     if not os.environ.get(a.api_key_env): raise SystemExit(f"environment variable {a.api_key_env} is empty")
     m = json.loads((Path(a.bundle) / "stills-manifest.json").read_text())
     rub = {tid: json.loads((Path(a.rubrics) / f"{tid}.json").read_text()) for tid in turn_ids(m)}
@@ -223,6 +235,7 @@ def cmd_grade(a):
 
 def cmd_collect(a):
     """Per-run criterion grades (the input to surgboardbench.score), written to <out>/grades/<run>.json."""
+    unique_runs(a.runs)
     out = Path(a.out); bm = blind_map(out, a.runs)
     tids = turn_ids(json.loads((Path(a.bundle) / "stills-manifest.json").read_text()))
     for d in a.runs:

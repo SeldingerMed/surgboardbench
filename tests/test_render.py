@@ -22,6 +22,10 @@ class TestRender(unittest.TestCase):
         self.assertEqual(len(set(frames)), 4)
         self.assertFalse({5, 15} & set(frames))
 
+    def test_short_clip_is_a_clear_error(self):
+        with self.assertRaises(ValueError):
+            RD.select_frames([0.0, 0.1, 0.2], 0.3, 8, bad=set())
+
 
 if __name__ == "__main__":
     unittest.main()

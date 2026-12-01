@@ -18,6 +18,8 @@ CRIT_RE = re.compile(r"^(K\d{2})\.([1-4])\.([1-3])$")
 
 
 def case_scores(criteria: dict) -> dict:
+    bad = [k for k in criteria if not CRIT_RE.match(k)]
+    if bad: raise ValueError(f"malformed criterion ids: {bad[:3]}")
     cases = sorted({CRIT_RE.match(k).group(1) for k in criteria}, key=lambda c: int(c[1:]))
     out = {}
     for c in cases:
@@ -71,6 +73,7 @@ def load_grades(d: Path) -> dict:
     for p in sorted(Path(d).glob("*.json")):
         if p.name.startswith("."): continue
         g = json.loads(p.read_text())
+        if g["run"] in out: raise ValueError(f"duplicate run {g['run']} in {d}")
         out[g["run"]] = g["criteria"]
     return out
 
