@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use SurgBoardBench, please cite the paper."
+title: "SurgBoardBench: A Multimodal Benchmark of Surgical Knowledge Work Across the Course of the Surgical Patient"
+authors:
+  - family-names: Son
+    given-names: Colin
+    affiliation: Seldinger
+    email: colin@seldinger.med
+date-released: 2026-12-01
+license: MIT
+repository-code: "https://github.com/SeldingerMed/surgboardbench"
+url: "https://huggingface.co/datasets/seldingermed/surgboardbench"
+type: software

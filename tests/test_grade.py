@@ -1,0 +1,49 @@
+import json
+import unittest
+
+from surgboardbench import grade as G
+
+TURN = {"case": "K01", "turn": 2,
+        "reader": {"prior": [{"turn": 1, "stem": "A woman has abdominal pain; turn 1 view 1 is a CT image."}],
+                   "stem": "View 1 is a laparoscopic clip.", "question": "What do you see?"},
+        "images": [{"view": 1, "type": "video-still", "sha256": "a"}, {"view": 1, "type": "video-still", "sha256": "b"},
+                   {"view": 2, "type": "image", "sha256": "c"}]}
+RUBRIC = {"case": "K01", "turn": 2, "criteria": [
+    {"id": "K01.2.1", "weight": 2, "credit_if": "Names volvulus."},
+    {"id": "K01.2.2", "weight": 2, "credit_if": "Operates urgently.", "elicited_by": "how urgently"},
+    {"id": "K01.2.3", "weight": 1, "credit_if": "Explains why."}]}
+IDS = ["K01.2.1", "K01.2.2", "K01.2.3"]
+
+
+class TestGrade(unittest.TestCase):
+    def test_final_answer_standardization(self):
+        self.assertIsNone(G.final_answer({"finish_reason": "length", "answer": "x"}))
+        self.assertIsNone(G.final_answer({"answer": "<think>still thinking"}))
+        self.assertEqual(G.final_answer({"answer": "<think>a</think> Volvulus. "}), "Volvulus.")
+        self.assertIsNone(G.final_answer({"answer": "   "}))
+
+    def test_views_and_prompt(self):
+        self.assertEqual(G.views_of(TURN), "View 1 (video), View 2 (image)")
+        up, ids = G.user_prompt(TURN, RUBRIC, "Volvulus.")
+        self.assertEqual(ids, IDS)
+        self.assertIn("Earlier stage (turn 1):", up)
+        self.assertIn("- K01.2.2: credit if: Operates urgently. (asked by: how urgently)", up)
+        self.assertIn("- K01.2.1: credit if: Names volvulus.\n", up)
+        self.assertIn("ACCEPTED / NOT ACCEPTED ALTERNATIVES\n- none", up)
+
+    def test_parse_requires_verbatim_quotes(self):
+        ans = "This is a midgut volvulus; I would operate now."
+        ok = json.dumps({"criteria": [{"id": IDS[0], "met": True, "quote": "midgut volvulus"},
+                                      {"id": IDS[1], "met": True, "quote": "operate now"},
+                                      {"id": IDS[2], "met": False, "quote": ""}]})
+        rows, why = G.parse(ok, IDS, ans)
+        self.assertIsNone(why)
+        self.assertEqual([r["met"] for r in rows], [True, True, False])
+        bad = ok.replace("operate now", "operate immediately")
+        self.assertIsNone(G.parse(bad, IDS, ans)[0])
+        self.assertIsNone(G.parse('{"criteria": []}', IDS, ans)[0])
+        self.assertIsNone(G.parse("not json", IDS, ans)[0])
+
+
+if __name__ == "__main__":
+    unittest.main()

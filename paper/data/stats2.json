@@ -1,0 +1,97 @@
+{
+ "modality": {
+  "Operative view": {
+   "images": 34,
+   "clips": 55,
+   "cases": 43
+  },
+  "CT": {
+   "images": 47,
+   "clips": 8,
+   "cases": 30
+  },
+  "MRI": {
+   "images": 25,
+   "clips": 0,
+   "cases": 11
+  },
+  "Endoscopy": {
+   "images": 6,
+   "clips": 15,
+   "cases": 15
+  },
+  "Angiography / fluoroscopy": {
+   "images": 11,
+   "clips": 9,
+   "cases": 11
+  },
+  "Radiograph": {
+   "images": 19,
+   "clips": 0,
+   "cases": 11
+  },
+  "Ophthalmic imaging": {
+   "images": 18,
+   "clips": 0,
+   "cases": 5
+  },
+  "Clinical photograph / video": {
+   "images": 10,
+   "clips": 6,
+   "cases": 6
+  },
+  "Ultrasound / echocardiography": {
+   "images": 11,
+   "clips": 2,
+   "cases": 8
+  }
+ },
+ "op_or_endo_video_cases": 43,
+ "errors": {
+  "n": 135,
+  "overall": {
+   "visual_misreading": 33,
+   "omission": 87,
+   "clinical_judgment": 12,
+   "criterion_met": 1,
+   "non_commitment": 2
+  },
+  "general": {
+   "visual_misreading": 17,
+   "omission": 48,
+   "clinical_judgment": 8,
+   "criterion_met": 1,
+   "non_commitment": 1
+  },
+  "medical": {
+   "omission": 39,
+   "visual_misreading": 16,
+   "clinical_judgment": 4,
+   "non_commitment": 1
+  },
+  "on_media_stages": 101
+ },
+ "recency": {
+  "split": [
+   "2026-02-28",
+   "2026-03-02"
+  ],
+  "all_ci_include_zero": true,
+  "diff_range": [
+   -6.0,
+   4.0
+  ],
+  "post_release_cases_opus": 6,
+  "post_scores": {
+   "claude-opus-5.5": 85.0,
+   "qwen4-max": 75.0,
+   "gemini-4-carbon": 75.0,
+   "kimi-k3.1-pro": 77.5,
+   "gpt-6.2-sol": 81.7,
+   "lingsante-air-vl": 47.5,
+   "hulu-235a22": 30.0,
+   "sage-med": 15.8,
+   "hulu-30a3": 17.5
+  }
+ }
+}

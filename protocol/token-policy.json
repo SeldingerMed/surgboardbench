@@ -1,0 +1,89 @@
+{
+ "schema": "test60-token-policy/1",
+ "decided": "2026-11-28",
+ "rule": "Non-reasoning models: max output 16,384 tokens (lower only where the model or provider cap is smaller). Reasoning models: the maximum output the serving provider allows for that model, recorded per run.",
+ "classification": "A model is a reasoning model when it is served with a separate thinking phase enabled (provider reasoning field or reasoning tokens reported). Self-hosted runs with thinking disabled or absent are non-reasoning.",
+ "basis": "Matches Artificial Analysis Intelligence Benchmarking Methodology (16,384 for non-reasoning models; maximum allowed output for reasoning models) and the Humanity's Last Exam recommendation to use the maximum available tokens.",
+ "truncation": "A reply that reaches the cap is no final answer and scores 0. Each model's cut-off count is reported next to its score.",
+ "rerun_rule": "Hosted providers are not reliably deterministic at temperature 0 (observed: 18 of 21 LingSante replies cut off at 16,384 finished under 16,384 when re-requested). Re-requesting only cut-off replies would give a model a second draw on its failures, so a cap change always means a fresh full run of all 240 turns at the new cap.",
+ "runs": {
+  "sage-med": {
+   "class": "non-reasoning (thinking disabled per model card)",
+   "max_tokens": 16384
+  },
+  "hulu-30a3": {
+   "class": "non-reasoning (no separate thinking phase)",
+   "max_tokens": 16384
+  },
+  "hulu-235a22": {
+   "class": "non-reasoning (no separate thinking phase)",
+   "max_tokens": 16384
+  },
+  "lingsante-air-vl": {
+   "class": "reasoning",
+   "provider": "OpenRouter -> DeepInfra (fp4)",
+   "provider_max_completion_tokens": 32768,
+   "max_tokens": 32768
+  },
+  "qwen4-max": {
+   "class": "reasoning (reasoning tokens reported by provider)",
+   "provider": "OpenRouter qwen/qwen4-max, default routing",
+   "provider_max_completion_tokens": 131072,
+   "max_tokens": 131072,
+   "request": {
+    "reasoning": {
+     "enabled": true
+    },
+    "temperature": 0
+   }
+  },
+  "kimi-k3.1-pro": {
+   "class": "reasoning (reasoning tokens reported by provider)",
+   "provider": "OpenRouter moonshotai/kimi-k3.1-pro, default routing",
+   "provider_max_completion_tokens": 943718,
+   "max_tokens": 943718,
+   "request": {
+    "reasoning": {
+     "enabled": true
+    },
+    "temperature": 0
+   }
+  },
+  "gemini-4-carbon": {
+   "class": "reasoning (reasoning tokens reported by provider)",
+   "provider": "OpenRouter google/gemini-4-carbon, default routing",
+   "provider_max_completion_tokens": 943718,
+   "max_tokens": 943718,
+   "request": {
+    "reasoning": {
+     "enabled": true
+    },
+    "temperature": 0
+   }
+  },
+  "gpt-6.2-sol": {
+   "class": "reasoning (reasoning tokens reported by provider)",
+   "provider": "OpenRouter openai/gpt-6.2-sol, default routing",
+   "provider_max_completion_tokens": 128000,
+   "max_tokens": 128000,
+   "request": {
+    "reasoning": {
+     "enabled": true
+    },
+    "temperature": 0
+   }
+  },
+  "claude-opus-5.5": {
+   "class": "reasoning (reasoning tokens reported by provider)",
+   "provider": "OpenRouter anthropic/claude-opus-5.5, default routing",
+   "provider_max_completion_tokens": 128000,
+   "max_tokens": 128000,
+   "request": {
+    "reasoning": {
+     "enabled": true
+    },
+    "temperature": 0
+   }
+  }
+ }
+}

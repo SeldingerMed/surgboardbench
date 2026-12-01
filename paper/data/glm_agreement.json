@@ -1,0 +1,35 @@
+{
+ "runs": [
+  "lingsante-air-vl",
+  "hulu-235a22",
+  "sage-med",
+  "hulu-30a3"
+ ],
+ "criteria": 291,
+ "agreement": 0.869,
+ "kappa": 0.656,
+ "primary_met": 0.189,
+ "audit_met": 0.306,
+ "per_run": {
+  "lingsante-air-vl": {
+   "answers": 11,
+   "criteria": 24,
+   "agreement": 0.792
+  },
+  "hulu-235a22": {
+   "answers": 30,
+   "criteria": 90,
+   "agreement": 0.878
+  },
+  "sage-med": {
+   "answers": 30,
+   "criteria": 87,
+   "agreement": 0.885
+  },
+  "hulu-30a3": {
+   "answers": 30,
+   "criteria": 90,
+   "agreement": 0.867
+  }
+ }
+}
