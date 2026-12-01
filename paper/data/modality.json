@@ -1,0 +1,1658 @@
+[
+{
+"case": "K16",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K16",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K16",
+"turn": 3,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K17",
+"turn": 1,
+"kind": "clip",
+"modality": "CT"
+},
+{
+"case": "K17",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K17",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K17",
+"turn": 4,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K18",
+"turn": 1,
+"kind": "clip",
+"modality": "CT"
+},
+{
+"case": "K18",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K18",
+"turn": 3,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K19",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K19",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K19",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K19",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K19",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K19",
+"turn": 4,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K19",
+"turn": 4,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K20",
+"turn": 1,
+"kind": "image",
+"modality": "MRI"
+},
+{
+"case": "K20",
+"turn": 1,
+"kind": "image",
+"modality": "MRI"
+},
+{
+"case": "K20",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K21",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K21",
+"turn": 1,
+"kind": "image",
+"modality": "MRI"
+},
+{
+"case": "K21",
+"turn": 1,
+"kind": "image",
+"modality": "MRI"
+},
+{
+"case": "K21",
+"turn": 1,
+"kind": "image",
+"modality": "MRI"
+},
+{
+"case": "K21",
+"turn": 2,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K21",
+"turn": 3,
+"kind": "image",
+"modality": "Angiography / fluoroscopy"
+},
+{
+"case": "K21",
+"turn": 4,
+"kind": "image",
+"modality": "MRI"
+},
+{
+"case": "K21",
+"turn": 4,
+"kind": "image",
+"modality": "MRI"
+},
+{
+"case": "K21",
+"turn": 4,
+"kind": "image",
+"modality": "MRI"
+},
+{
+"case": "K22",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K22",
+"turn": 2,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K22",
+"turn": 2,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K22",
+"turn": 3,
+"kind": "clip",
+"modality": "Endoscopy"
+},
+{
+"case": "K22",
+"turn": 4,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K22",
+"turn": 4,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K23",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K23",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K23",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K23",
+"turn": 4,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K24",
+"turn": 1,
+"kind": "image",
+"modality": "MRI"
+},
+{
+"case": "K24",
+"turn": 1,
+"kind": "image",
+"modality": "MRI"
+},
+{
+"case": "K24",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K25",
+"turn": 1,
+"kind": "image",
+"modality": "MRI"
+},
+{
+"case": "K25",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K26",
+"turn": 1,
+"kind": "image",
+"modality": "MRI"
+},
+{
+"case": "K26",
+"turn": 1,
+"kind": "image",
+"modality": "MRI"
+},
+{
+"case": "K26",
+"turn": 3,
+"kind": "clip",
+"modality": "Endoscopy"
+},
+{
+"case": "K26",
+"turn": 3,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K26",
+"turn": 4,
+"kind": "image",
+"modality": "MRI"
+},
+{
+"case": "K26",
+"turn": 4,
+"kind": "image",
+"modality": "MRI"
+},
+{
+"case": "K27",
+"turn": 1,
+"kind": "clip",
+"modality": "Clinical photograph / video"
+},
+{
+"case": "K27",
+"turn": 1,
+"kind": "image",
+"modality": "Radiograph"
+},
+{
+"case": "K27",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K27",
+"turn": 3,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K27",
+"turn": 3,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K27",
+"turn": 3,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K27",
+"turn": 3,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K27",
+"turn": 4,
+"kind": "image",
+"modality": "Radiograph"
+},
+{
+"case": "K27",
+"turn": 4,
+"kind": "image",
+"modality": "Radiograph"
+},
+{
+"case": "K28",
+"turn": 1,
+"kind": "clip",
+"modality": "CT"
+},
+{
+"case": "K28",
+"turn": 3,
+"kind": "clip",
+"modality": "Angiography / fluoroscopy"
+},
+{
+"case": "K28",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K28",
+"turn": 4,
+"kind": "image",
+"modality": "Radiograph"
+},
+{
+"case": "K28",
+"turn": 4,
+"kind": "clip",
+"modality": "Clinical photograph / video"
+},
+{
+"case": "K28",
+"turn": 4,
+"kind": "image",
+"modality": "Radiograph"
+},
+{
+"case": "K28",
+"turn": 4,
+"kind": "image",
+"modality": "Radiograph"
+},
+{
+"case": "K29",
+"turn": 1,
+"kind": "image",
+"modality": "Radiograph"
+},
+{
+"case": "K29",
+"turn": 3,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K29",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K29",
+"turn": 4,
+"kind": "image",
+"modality": "Radiograph"
+},
+{
+"case": "K30",
+"turn": 1,
+"kind": "image",
+"modality": "MRI"
+},
+{
+"case": "K30",
+"turn": 3,
+"kind": "clip",
+"modality": "Endoscopy"
+},
+{
+"case": "K31",
+"turn": 1,
+"kind": "clip",
+"modality": "CT"
+},
+{
+"case": "K31",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K31",
+"turn": 3,
+"kind": "clip",
+"modality": "CT"
+},
+{
+"case": "K31",
+"turn": 3,
+"kind": "clip",
+"modality": "CT"
+},
+{
+"case": "K31",
+"turn": 3,
+"kind": "clip",
+"modality": "Angiography / fluoroscopy"
+},
+{
+"case": "K31",
+"turn": 4,
+"kind": "clip",
+"modality": "Angiography / fluoroscopy"
+},
+{
+"case": "K32",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K32",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K32",
+"turn": 3,
+"kind": "image",
+"modality": "Angiography / fluoroscopy"
+},
+{
+"case": "K32",
+"turn": 3,
+"kind": "clip",
+"modality": "Endoscopy"
+},
+{
+"case": "K33",
+"turn": 1,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K33",
+"turn": 1,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K33",
+"turn": 3,
+"kind": "image",
+"modality": "Ultrasound / echocardiography"
+},
+{
+"case": "K33",
+"turn": 3,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K33",
+"turn": 4,
+"kind": "image",
+"modality": "Angiography / fluoroscopy"
+},
+{
+"case": "K34",
+"turn": 1,
+"kind": "clip",
+"modality": "Endoscopy"
+},
+{
+"case": "K34",
+"turn": 3,
+"kind": "clip",
+"modality": "Endoscopy"
+},
+{
+"case": "K35",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K35",
+"turn": 3,
+"kind": "clip",
+"modality": "Endoscopy"
+},
+{
+"case": "K36",
+"turn": 1,
+"kind": "image",
+"modality": "Endoscopy"
+},
+{
+"case": "K36",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K36",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K36",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K36",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K37",
+"turn": 1,
+"kind": "image",
+"modality": "Endoscopy"
+},
+{
+"case": "K37",
+"turn": 1,
+"kind": "image",
+"modality": "Endoscopy"
+},
+{
+"case": "K37",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K37",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K37",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K38",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K38",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K38",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K39",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K39",
+"turn": 1,
+"kind": "image",
+"modality": "MRI"
+},
+{
+"case": "K39",
+"turn": 1,
+"kind": "image",
+"modality": "MRI"
+},
+{
+"case": "K39",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K39",
+"turn": 4,
+"kind": "image",
+"modality": "MRI"
+},
+{
+"case": "K40",
+"turn": 1,
+"kind": "image",
+"modality": "MRI"
+},
+{
+"case": "K40",
+"turn": 2,
+"kind": "image",
+"modality": "MRI"
+},
+{
+"case": "K40",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K40",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K41",
+"turn": 1,
+"kind": "image",
+"modality": "Radiograph"
+},
+{
+"case": "K41",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K41",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K42",
+"turn": 1,
+"kind": "image",
+"modality": "MRI"
+},
+{
+"case": "K42",
+"turn": 1,
+"kind": "image",
+"modality": "MRI"
+},
+{
+"case": "K42",
+"turn": 3,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K42",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K42",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K43",
+"turn": 1,
+"kind": "image",
+"modality": "Radiograph"
+},
+{
+"case": "K43",
+"turn": 3,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K43",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K44",
+"turn": 3,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K44",
+"turn": 1,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K45",
+"turn": 1,
+"kind": "image",
+"modality": "Radiograph"
+},
+{
+"case": "K45",
+"turn": 3,
+"kind": "clip",
+"modality": "Endoscopy"
+},
+{
+"case": "K46",
+"turn": 1,
+"kind": "clip",
+"modality": "Endoscopy"
+},
+{
+"case": "K46",
+"turn": 1,
+"kind": "clip",
+"modality": "Endoscopy"
+},
+{
+"case": "K46",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K46",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K46",
+"turn": 4,
+"kind": "clip",
+"modality": "Endoscopy"
+},
+{
+"case": "K47",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K47",
+"turn": 3,
+"kind": "clip",
+"modality": "Endoscopy"
+},
+{
+"case": "K48",
+"turn": 1,
+"kind": "image",
+"modality": "Radiograph"
+},
+{
+"case": "K48",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K48",
+"turn": 3,
+"kind": "clip",
+"modality": "Endoscopy"
+},
+{
+"case": "K48",
+"turn": 3,
+"kind": "clip",
+"modality": "Endoscopy"
+},
+{
+"case": "K49",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K49",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K49",
+"turn": 3,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K49",
+"turn": 3,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K49",
+"turn": 3,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K50",
+"turn": 1,
+"kind": "image",
+"modality": "Radiograph"
+},
+{
+"case": "K50",
+"turn": 3,
+"kind": "clip",
+"modality": "Endoscopy"
+},
+{
+"case": "K51",
+"turn": 1,
+"kind": "clip",
+"modality": "Angiography / fluoroscopy"
+},
+{
+"case": "K51",
+"turn": 3,
+"kind": "clip",
+"modality": "Angiography / fluoroscopy"
+},
+{
+"case": "K51",
+"turn": 4,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K51",
+"turn": 4,
+"kind": "image",
+"modality": "Angiography / fluoroscopy"
+},
+{
+"case": "K52",
+"turn": 1,
+"kind": "clip",
+"modality": "CT"
+},
+{
+"case": "K52",
+"turn": 1,
+"kind": "clip",
+"modality": "CT"
+},
+{
+"case": "K52",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K52",
+"turn": 3,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K53",
+"turn": 1,
+"kind": "image",
+"modality": "Ultrasound / echocardiography"
+},
+{
+"case": "K53",
+"turn": 3,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K54",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K54",
+"turn": 3,
+"kind": "clip",
+"modality": "Angiography / fluoroscopy"
+},
+{
+"case": "K54",
+"turn": 4,
+"kind": "image",
+"modality": "Endoscopy"
+},
+{
+"case": "K55",
+"turn": 1,
+"kind": "clip",
+"modality": "Ultrasound / echocardiography"
+},
+{
+"case": "K55",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K55",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K55",
+"turn": 3,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K55",
+"turn": 3,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K55",
+"turn": 3,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K56",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K56",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K56",
+"turn": 2,
+"kind": "image",
+"modality": "Endoscopy"
+},
+{
+"case": "K56",
+"turn": 2,
+"kind": "image",
+"modality": "Endoscopy"
+},
+{
+"case": "K56",
+"turn": 3,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K56",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K56",
+"turn": 4,
+"kind": "image",
+"modality": "Angiography / fluoroscopy"
+},
+{
+"case": "K56",
+"turn": 4,
+"kind": "image",
+"modality": "Angiography / fluoroscopy"
+},
+{
+"case": "K57",
+"turn": 1,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K57",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K57",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K57",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K57",
+"turn": 3,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K58",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K58",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K58",
+"turn": 2,
+"kind": "clip",
+"modality": "Angiography / fluoroscopy"
+},
+{
+"case": "K58",
+"turn": 2,
+"kind": "clip",
+"modality": "Angiography / fluoroscopy"
+},
+{
+"case": "K58",
+"turn": 3,
+"kind": "image",
+"modality": "Angiography / fluoroscopy"
+},
+{
+"case": "K58",
+"turn": 3,
+"kind": "image",
+"modality": "Angiography / fluoroscopy"
+},
+{
+"case": "K58",
+"turn": 3,
+"kind": "image",
+"modality": "Angiography / fluoroscopy"
+},
+{
+"case": "K58",
+"turn": 3,
+"kind": "clip",
+"modality": "Angiography / fluoroscopy"
+},
+{
+"case": "K58",
+"turn": 4,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K58",
+"turn": 4,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K59",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K59",
+"turn": 2,
+"kind": "clip",
+"modality": "Ultrasound / echocardiography"
+},
+{
+"case": "K59",
+"turn": 2,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K59",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K60",
+"turn": 1,
+"kind": "image",
+"modality": "Ultrasound / echocardiography"
+},
+{
+"case": "K60",
+"turn": 3,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K60",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K61",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K61",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K61",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K61",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K62",
+"turn": 1,
+"kind": "image",
+"modality": "MRI"
+},
+{
+"case": "K62",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K62",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K62",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K63",
+"turn": 1,
+"kind": "image",
+"modality": "MRI"
+},
+{
+"case": "K63",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K63",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K64",
+"turn": 1,
+"kind": "image",
+"modality": "Ultrasound / echocardiography"
+},
+{
+"case": "K64",
+"turn": 1,
+"kind": "image",
+"modality": "Ultrasound / echocardiography"
+},
+{
+"case": "K64",
+"turn": 3,
+"kind": "image",
+"modality": "Angiography / fluoroscopy"
+},
+{
+"case": "K64",
+"turn": 4,
+"kind": "image",
+"modality": "Ultrasound / echocardiography"
+},
+{
+"case": "K64",
+"turn": 4,
+"kind": "image",
+"modality": "Ultrasound / echocardiography"
+},
+{
+"case": "K65",
+"turn": 1,
+"kind": "image",
+"modality": "Ultrasound / echocardiography"
+},
+{
+"case": "K65",
+"turn": 1,
+"kind": "image",
+"modality": "Ultrasound / echocardiography"
+},
+{
+"case": "K65",
+"turn": 1,
+"kind": "image",
+"modality": "Ultrasound / echocardiography"
+},
+{
+"case": "K65",
+"turn": 3,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K66",
+"turn": 1,
+"kind": "image",
+"modality": "Radiograph"
+},
+{
+"case": "K66",
+"turn": 1,
+"kind": "image",
+"modality": "Radiograph"
+},
+{
+"case": "K66",
+"turn": 3,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K66",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K67",
+"turn": 1,
+"kind": "image",
+"modality": "Clinical photograph / video"
+},
+{
+"case": "K67",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K67",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K67",
+"turn": 3,
+"kind": "image",
+"modality": "Radiograph"
+},
+{
+"case": "K67",
+"turn": 3,
+"kind": "image",
+"modality": "Radiograph"
+},
+{
+"case": "K67",
+"turn": 4,
+"kind": "image",
+"modality": "Clinical photograph / video"
+},
+{
+"case": "K67",
+"turn": 4,
+"kind": "image",
+"modality": "Clinical photograph / video"
+},
+{
+"case": "K67",
+"turn": 4,
+"kind": "clip",
+"modality": "Clinical photograph / video"
+},
+{
+"case": "K68",
+"turn": 1,
+"kind": "image",
+"modality": "Clinical photograph / video"
+},
+{
+"case": "K68",
+"turn": 2,
+"kind": "image",
+"modality": "Clinical photograph / video"
+},
+{
+"case": "K68",
+"turn": 2,
+"kind": "image",
+"modality": "Clinical photograph / video"
+},
+{
+"case": "K68",
+"turn": 3,
+"kind": "image",
+"modality": "Clinical photograph / video"
+},
+{
+"case": "K68",
+"turn": 3,
+"kind": "clip",
+"modality": "Clinical photograph / video"
+},
+{
+"case": "K68",
+"turn": 3,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K68",
+"turn": 3,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K68",
+"turn": 4,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K68",
+"turn": 4,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K69",
+"turn": 1,
+"kind": "image",
+"modality": "Clinical photograph / video"
+},
+{
+"case": "K69",
+"turn": 2,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K69",
+"turn": 3,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K69",
+"turn": 3,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K69",
+"turn": 4,
+"kind": "image",
+"modality": "Clinical photograph / video"
+},
+{
+"case": "K69",
+"turn": 4,
+"kind": "clip",
+"modality": "Clinical photograph / video"
+},
+{
+"case": "K70",
+"turn": 1,
+"kind": "image",
+"modality": "Clinical photograph / video"
+},
+{
+"case": "K70",
+"turn": 1,
+"kind": "image",
+"modality": "Angiography / fluoroscopy"
+},
+{
+"case": "K70",
+"turn": 3,
+"kind": "image",
+"modality": "Radiograph"
+},
+{
+"case": "K70",
+"turn": 3,
+"kind": "image",
+"modality": "Radiograph"
+},
+{
+"case": "K70",
+"turn": 4,
+"kind": "clip",
+"modality": "Clinical photograph / video"
+},
+{
+"case": "K71",
+"turn": 1,
+"kind": "image",
+"modality": "Ophthalmic imaging"
+},
+{
+"case": "K71",
+"turn": 1,
+"kind": "image",
+"modality": "Ophthalmic imaging"
+},
+{
+"case": "K71",
+"turn": 1,
+"kind": "image",
+"modality": "Ophthalmic imaging"
+},
+{
+"case": "K71",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K71",
+"turn": 3,
+"kind": "image",
+"modality": "Operative view"
+},
+{
+"case": "K71",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K71",
+"turn": 4,
+"kind": "image",
+"modality": "Ophthalmic imaging"
+},
+{
+"case": "K71",
+"turn": 4,
+"kind": "image",
+"modality": "Ophthalmic imaging"
+},
+{
+"case": "K72",
+"turn": 1,
+"kind": "image",
+"modality": "Ophthalmic imaging"
+},
+{
+"case": "K72",
+"turn": 1,
+"kind": "image",
+"modality": "Ophthalmic imaging"
+},
+{
+"case": "K72",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K73",
+"turn": 1,
+"kind": "image",
+"modality": "Ophthalmic imaging"
+},
+{
+"case": "K73",
+"turn": 1,
+"kind": "image",
+"modality": "Ophthalmic imaging"
+},
+{
+"case": "K73",
+"turn": 1,
+"kind": "image",
+"modality": "Ultrasound / echocardiography"
+},
+{
+"case": "K73",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K73",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K73",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K73",
+"turn": 4,
+"kind": "image",
+"modality": "Ophthalmic imaging"
+},
+{
+"case": "K73",
+"turn": 4,
+"kind": "image",
+"modality": "Ophthalmic imaging"
+},
+{
+"case": "K73",
+"turn": 4,
+"kind": "image",
+"modality": "Ophthalmic imaging"
+},
+{
+"case": "K74",
+"turn": 1,
+"kind": "image",
+"modality": "Ophthalmic imaging"
+},
+{
+"case": "K74",
+"turn": 1,
+"kind": "image",
+"modality": "CT"
+},
+{
+"case": "K74",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K75",
+"turn": 1,
+"kind": "image",
+"modality": "Ophthalmic imaging"
+},
+{
+"case": "K75",
+"turn": 1,
+"kind": "image",
+"modality": "Ophthalmic imaging"
+},
+{
+"case": "K75",
+"turn": 1,
+"kind": "image",
+"modality": "Ophthalmic imaging"
+},
+{
+"case": "K75",
+"turn": 3,
+"kind": "clip",
+"modality": "Operative view"
+},
+{
+"case": "K75",
+"turn": 4,
+"kind": "image",
+"modality": "Ophthalmic imaging"
+},
+{
+"case": "K75",
+"turn": 4,
+"kind": "image",
+"modality": "Ophthalmic imaging"
+}
+]

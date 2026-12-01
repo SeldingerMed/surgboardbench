@@ -1,0 +1,532 @@
+{
+ "benchmark": "SurgBoardBench test set (60 cases, 240 stages)",
+ "grader": "deepseek/deepseek-v4-pro (test60-grader/2)",
+ "scoring": "Unit of analysis is the case. Each turn has three criteria weighted [2, 2, 1]; turn score = 100 * sum(weight * met) / 5. Case score = mean of its four turns; model score = mean of the case scores (equal case weight). Uncertainty is a paired case-resampling percentile bootstrap (10,000 replicates, seed 20261125, the same resamples for every model). Two models are ordered only when the 95% interval of their paired case-level difference excludes zero.",
+ "leaderboard": [
+  {
+   "position": 1,
+   "model": "Claude Opus 5.5",
+   "slug": "claude-opus-5.5",
+   "developer": "Anthropic",
+   "type": "General",
+   "score": 84.75,
+   "ci95": [
+    81.58,
+    87.67
+   ],
+   "significantly_above": [
+    "gemini-4-carbon",
+    "gpt-6.2-sol",
+    "hulu-235a22",
+    "hulu-30a3",
+    "kimi-k3.1-pro",
+    "lingsante-air-vl",
+    "qwen4-max",
+    "sage-med"
+   ],
+   "turns_without_final_answer": 0
+  },
+  {
+   "position": 2,
+   "model": "Qwen4-Max",
+   "slug": "qwen4-max",
+   "developer": "Alibaba",
+   "type": "General",
+   "score": 79.5,
+   "ci95": [
+    75.83,
+    83.0
+   ],
+   "significantly_above": [
+    "gpt-6.2-sol",
+    "hulu-235a22",
+    "hulu-30a3",
+    "kimi-k3.1-pro",
+    "lingsante-air-vl",
+    "sage-med"
+   ],
+   "turns_without_final_answer": 2
+  },
+  {
+   "position": 3,
+   "model": "Gemini 4 Carbon",
+   "slug": "gemini-4-carbon",
+   "developer": "Google",
+   "type": "General",
+   "score": 77.42,
+   "ci95": [
+    74.08,
+    80.67
+   ],
+   "significantly_above": [
+    "gpt-6.2-sol",
+    "hulu-235a22",
+    "hulu-30a3",
+    "lingsante-air-vl",
+    "sage-med"
+   ],
+   "turns_without_final_answer": 0
+  },
+  {
+   "position": 4,
+   "model": "Kimi K3.1 Pro",
+   "slug": "kimi-k3.1-pro",
+   "developer": "Moonshot AI",
+   "type": "General",
+   "score": 75.17,
+   "ci95": [
+    72.17,
+    78.08
+   ],
+   "significantly_above": [
+    "gpt-6.2-sol",
+    "hulu-235a22",
+    "hulu-30a3",
+    "lingsante-air-vl",
+    "sage-med"
+   ],
+   "turns_without_final_answer": 1
+  },
+  {
+   "position": 5,
+   "model": "GPT-6.2 Sol",
+   "slug": "gpt-6.2-sol",
+   "developer": "OpenAI",
+   "type": "General",
+   "score": 67.42,
+   "ci95": [
+    63.25,
+    71.42
+   ],
+   "significantly_above": [
+    "hulu-235a22",
+    "hulu-30a3",
+    "lingsante-air-vl",
+    "sage-med"
+   ],
+   "turns_without_final_answer": 0
+  },
+  {
+   "position": 6,
+   "model": "LingSante-3.1-air-VL",
+   "slug": "lingsante-air-vl",
+   "developer": "inclusionAI",
+   "type": "Medical",
+   "score": 46.92,
+   "ci95": [
+    42.67,
+    51.25
+   ],
+   "significantly_above": [
+    "hulu-235a22",
+    "hulu-30a3",
+    "sage-med"
+   ],
+   "turns_without_final_answer": 17
+  },
+  {
+   "position": 7,
+   "model": "Hulu-Med 235B",
+   "slug": "hulu-235a22",
+   "developer": "ZJU-AI4H",
+   "type": "Medical",
+   "score": 18.83,
+   "ci95": [
+    15.92,
+    21.83
+   ],
+   "significantly_above": [],
+   "turns_without_final_answer": 1
+  },
+  {
+   "position": 8,
+   "model": "Sage-Med-Preview",
+   "slug": "sage-med",
+   "developer": "InternLM",
+   "type": "Medical",
+   "score": 18.5,
+   "ci95": [
+    15.08,
+    22.25
+   ],
+   "significantly_above": [],
+   "turns_without_final_answer": 4
+  },
+  {
+   "position": 9,
+   "model": "Hulu-Med 30B",
+   "slug": "hulu-30a3",
+   "developer": "ZJU-AI4H",
+   "type": "Medical",
+   "score": 16.17,
+   "ci95": [
+    13.0,
+    19.42
+   ],
+   "significantly_above": [],
+   "turns_without_final_answer": 2
+  }
+ ],
+ "pairs": [
+  {
+   "a": "claude-opus-5.5",
+   "b": "gemini-4-carbon",
+   "difference": 7.33,
+   "ci95": [
+    3.67,
+    11.0
+   ],
+   "verdict": "claude-opus-5.5 > gemini-4-carbon"
+  },
+  {
+   "a": "claude-opus-5.5",
+   "b": "gpt-6.2-sol",
+   "difference": 17.33,
+   "ci95": [
+    13.08,
+    21.75
+   ],
+   "verdict": "claude-opus-5.5 > gpt-6.2-sol"
+  },
+  {
+   "a": "claude-opus-5.5",
+   "b": "hulu-235a22",
+   "difference": 65.92,
+   "ci95": [
+    62.0,
+    69.92
+   ],
+   "verdict": "claude-opus-5.5 > hulu-235a22"
+  },
+  {
+   "a": "claude-opus-5.5",
+   "b": "hulu-30a3",
+   "difference": 68.58,
+   "ci95": [
+    64.33,
+    72.92
+   ],
+   "verdict": "claude-opus-5.5 > hulu-30a3"
+  },
+  {
+   "a": "claude-opus-5.5",
+   "b": "kimi-k3.1-pro",
+   "difference": 9.58,
+   "ci95": [
+    6.42,
+    12.75
+   ],
+   "verdict": "claude-opus-5.5 > kimi-k3.1-pro"
+  },
+  {
+   "a": "claude-opus-5.5",
+   "b": "lingsante-air-vl",
+   "difference": 37.83,
+   "ci95": [
+    33.58,
+    42.08
+   ],
+   "verdict": "claude-opus-5.5 > lingsante-air-vl"
+  },
+  {
+   "a": "claude-opus-5.5",
+   "b": "qwen4-max",
+   "difference": 5.25,
+   "ci95": [
+    1.58,
+    9.17
+   ],
+   "verdict": "claude-opus-5.5 > qwen4-max"
+  },
+  {
+   "a": "claude-opus-5.5",
+   "b": "sage-med",
+   "difference": 66.25,
+   "ci95": [
+    62.42,
+    70.08
+   ],
+   "verdict": "claude-opus-5.5 > sage-med"
+  },
+  {
+   "a": "gemini-4-carbon",
+   "b": "gpt-6.2-sol",
+   "difference": 10.0,
+   "ci95": [
+    6.0,
+    14.0
+   ],
+   "verdict": "gemini-4-carbon > gpt-6.2-sol"
+  },
+  {
+   "a": "gemini-4-carbon",
+   "b": "hulu-235a22",
+   "difference": 58.58,
+   "ci95": [
+    54.92,
+    62.17
+   ],
+   "verdict": "gemini-4-carbon > hulu-235a22"
+  },
+  {
+   "a": "gemini-4-carbon",
+   "b": "hulu-30a3",
+   "difference": 61.25,
+   "ci95": [
+    57.75,
+    64.75
+   ],
+   "verdict": "gemini-4-carbon > hulu-30a3"
+  },
+  {
+   "a": "gemini-4-carbon",
+   "b": "kimi-k3.1-pro",
+   "difference": 2.25,
+   "ci95": [
+    -1.33,
+    5.83
+   ],
+   "verdict": "not distinguishable"
+  },
+  {
+   "a": "gemini-4-carbon",
+   "b": "lingsante-air-vl",
+   "difference": 30.5,
+   "ci95": [
+    26.42,
+    34.42
+   ],
+   "verdict": "gemini-4-carbon > lingsante-air-vl"
+  },
+  {
+   "a": "gemini-4-carbon",
+   "b": "qwen4-max",
+   "difference": -2.08,
+   "ci95": [
+    -6.17,
+    1.83
+   ],
+   "verdict": "not distinguishable"
+  },
+  {
+   "a": "gemini-4-carbon",
+   "b": "sage-med",
+   "difference": 58.92,
+   "ci95": [
+    55.33,
+    62.42
+   ],
+   "verdict": "gemini-4-carbon > sage-med"
+  },
+  {
+   "a": "gpt-6.2-sol",
+   "b": "hulu-235a22",
+   "difference": 48.58,
+   "ci95": [
+    44.0,
+    52.83
+   ],
+   "verdict": "gpt-6.2-sol > hulu-235a22"
+  },
+  {
+   "a": "gpt-6.2-sol",
+   "b": "hulu-30a3",
+   "difference": 51.25,
+   "ci95": [
+    46.92,
+    55.33
+   ],
+   "verdict": "gpt-6.2-sol > hulu-30a3"
+  },
+  {
+   "a": "gpt-6.2-sol",
+   "b": "kimi-k3.1-pro",
+   "difference": -7.75,
+   "ci95": [
+    -11.58,
+    -3.75
+   ],
+   "verdict": "kimi-k3.1-pro > gpt-6.2-sol"
+  },
+  {
+   "a": "gpt-6.2-sol",
+   "b": "lingsante-air-vl",
+   "difference": 20.5,
+   "ci95": [
+    16.0,
+    24.92
+   ],
+   "verdict": "gpt-6.2-sol > lingsante-air-vl"
+  },
+  {
+   "a": "gpt-6.2-sol",
+   "b": "qwen4-max",
+   "difference": -12.08,
+   "ci95": [
+    -16.83,
+    -7.33
+   ],
+   "verdict": "qwen4-max > gpt-6.2-sol"
+  },
+  {
+   "a": "gpt-6.2-sol",
+   "b": "sage-med",
+   "difference": 48.92,
+   "ci95": [
+    44.33,
+    53.33
+   ],
+   "verdict": "gpt-6.2-sol > sage-med"
+  },
+  {
+   "a": "hulu-235a22",
+   "b": "hulu-30a3",
+   "difference": 2.67,
+   "ci95": [
+    -0.33,
+    5.92
+   ],
+   "verdict": "not distinguishable"
+  },
+  {
+   "a": "hulu-235a22",
+   "b": "kimi-k3.1-pro",
+   "difference": -56.33,
+   "ci95": [
+    -60.08,
+    -52.42
+   ],
+   "verdict": "kimi-k3.1-pro > hulu-235a22"
+  },
+  {
+   "a": "hulu-235a22",
+   "b": "lingsante-air-vl",
+   "difference": -28.08,
+   "ci95": [
+    -32.67,
+    -23.5
+   ],
+   "verdict": "lingsante-air-vl > hulu-235a22"
+  },
+  {
+   "a": "hulu-235a22",
+   "b": "qwen4-max",
+   "difference": -60.67,
+   "ci95": [
+    -64.92,
+    -56.17
+   ],
+   "verdict": "qwen4-max > hulu-235a22"
+  },
+  {
+   "a": "hulu-235a22",
+   "b": "sage-med",
+   "difference": 0.33,
+   "ci95": [
+    -3.17,
+    3.75
+   ],
+   "verdict": "not distinguishable"
+  },
+  {
+   "a": "hulu-30a3",
+   "b": "kimi-k3.1-pro",
+   "difference": -59.0,
+   "ci95": [
+    -62.83,
+    -55.17
+   ],
+   "verdict": "kimi-k3.1-pro > hulu-30a3"
+  },
+  {
+   "a": "hulu-30a3",
+   "b": "lingsante-air-vl",
+   "difference": -30.75,
+   "ci95": [
+    -34.83,
+    -26.67
+   ],
+   "verdict": "lingsante-air-vl > hulu-30a3"
+  },
+  {
+   "a": "hulu-30a3",
+   "b": "qwen4-max",
+   "difference": -63.33,
+   "ci95": [
+    -67.58,
+    -59.08
+   ],
+   "verdict": "qwen4-max > hulu-30a3"
+  },
+  {
+   "a": "hulu-30a3",
+   "b": "sage-med",
+   "difference": -2.33,
+   "ci95": [
+    -5.42,
+    0.67
+   ],
+   "verdict": "not distinguishable"
+  },
+  {
+   "a": "kimi-k3.1-pro",
+   "b": "lingsante-air-vl",
+   "difference": 28.25,
+   "ci95": [
+    24.17,
+    32.33
+   ],
+   "verdict": "kimi-k3.1-pro > lingsante-air-vl"
+  },
+  {
+   "a": "kimi-k3.1-pro",
+   "b": "qwen4-max",
+   "difference": -4.33,
+   "ci95": [
+    -8.25,
+    -0.33
+   ],
+   "verdict": "qwen4-max > kimi-k3.1-pro"
+  },
+  {
+   "a": "kimi-k3.1-pro",
+   "b": "sage-med",
+   "difference": 56.67,
+   "ci95": [
+    53.0,
+    60.33
+   ],
+   "verdict": "kimi-k3.1-pro > sage-med"
+  },
+  {
+   "a": "lingsante-air-vl",
+   "b": "qwen4-max",
+   "difference": -32.58,
+   "ci95": [
+    -36.75,
+    -28.25
+   ],
+   "verdict": "qwen4-max > lingsante-air-vl"
+  },
+  {
+   "a": "lingsante-air-vl",
+   "b": "sage-med",
+   "difference": 28.42,
+   "ci95": [
+    24.92,
+    31.92
+   ],
+   "verdict": "lingsante-air-vl > sage-med"
+  },
+  {
+   "a": "qwen4-max",
+   "b": "sage-med",
+   "difference": 61.0,
+   "ci95": [
+    56.75,
+    65.0
+   ],
+   "verdict": "qwen4-max > sage-med"
+  }
+ ]
+}

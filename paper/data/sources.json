@@ -1,0 +1,482 @@
+{
+ "K16": {
+  "pmcid": "PMC13722120",
+  "dates": {
+   "collection": "2026-10-00",
+   "epub": "2026-10-30"
+  },
+  "journal": "Journal of Surgical Case Reports"
+ },
+ "K17": {
+  "pmcid": "PMC12682341",
+  "dates": {
+   "pub": "2025-11-06",
+   "collection": "2025-11-00"
+  },
+  "journal": "Cureus"
+ },
+ "K18": {
+  "pmcid": "PMC11415006",
+  "dates": {
+   "pub": "2024-08-20",
+   "collection": "2024-08-00"
+  },
+  "journal": "Cureus"
+ },
+ "K19": {
+  "pmcid": "PMC12967853",
+  "dates": {
+   "epub": "2026-02-28",
+   "ppub": "2026-00-00"
+  },
+  "journal": "Surgical Case Reports"
+ },
+ "K20": {
+  "pmcid": "PMC13623206",
+  "dates": {
+   "pub": "2026-08-29",
+   "collection": "2026-08-00"
+  },
+  "journal": "Cureus"
+ },
+ "K21": {
+  "pmcid": "PMC13634392",
+  "dates": {
+   "collection": "2026-00-00",
+   "epub": "2026-09-09"
+  },
+  "journal": "Brain &amp; Spine"
+ },
+ "K22": {
+  "pmcid": "PMC12860284",
+  "dates": {
+   "collection": "2025-00-00",
+   "epub": "2025-12-19"
+  },
+  "journal": "Surgical Neurology International"
+ },
+ "K23": {
+  "pmcid": "PMC12508657",
+  "dates": {
+   "pub": "2025-09-25",
+   "collection": "2025-00-00"
+  },
+  "journal": "Frontiers in Surgery"
+ },
+ "K24": {
+  "pmcid": "PMC13358518",
+  "dates": {
+   "pub": "2026-06-11",
+   "collection": "2026-06-00"
+  },
+  "journal": "Cureus"
+ },
+ "K25": {
+  "pmcid": "PMC10590497",
+  "dates": {
+   "pub": "2023-09-22",
+   "collection": "2023-09-00"
+  },
+  "journal": "Cureus"
+ },
+ "K26": {
+  "pmcid": "PMC13088672",
+  "dates": {
+   "pub": "2026-04-17",
+   "collection": "2026-04-00"
+  },
+  "journal": "Cureus"
+ },
+ "K27": {
+  "pmcid": "PMC12664656",
+  "dates": {
+   "collection": "2025-12-00",
+   "epub": "2025-11-15"
+  },
+  "journal": "Arthroplasty Today"
+ },
+ "K28": {
+  "pmcid": "PMC13571406",
+  "dates": {
+   "collection": "2026-11-00",
+   "epub": "2026-08-05"
+  },
+  "journal": "JSES Reviews, Reports, and Techniques"
+ },
+ "K29": {
+  "pmcid": "PMC13191642",
+  "dates": {
+   "collection": "2026-05-00",
+   "epub": "2026-04-29"
+  },
+  "journal": "Trauma Case Reports"
+ },
+ "K30": {
+  "pmcid": "PMC9209651",
+  "dates": {
+   "epub": "2022-06-07",
+   "collection": "2022-00-00"
+  },
+  "journal": "Frontiers in Surgery"
+ },
+ "K31": {
+  "pmcid": "PMC12812971",
+  "dates": {
+   "pub": "2026-01-05",
+   "collection": "2025-00-00"
+  },
+  "journal": "Frontiers in Surgery"
+ },
+ "K32": {
+  "pmcid": "PMC12742894",
+  "dates": {
+   "pub": "2025-11-26",
+   "collection": "2025-11-00"
+  },
+  "journal": "Cureus"
+ },
+ "K33": {
+  "pmcid": "PMC13633885",
+  "dates": {
+   "collection": "2026-10-00",
+   "epub": "2026-10-04"
+  },
+  "journal": "Journal of Surgical Case Reports"
+ },
+ "K34": {
+  "pmcid": "PMC12790481",
+  "dates": {
+   "pub": "2025-12-10",
+   "collection": "2025-12-00"
+  },
+  "journal": "Cureus"
+ },
+ "K35": {
+  "pmcid": "PMC7329450",
+  "dates": {
+   "epub": "2020-07-01",
+   "collection": "2020-00-00"
+  },
+  "journal": "BMC Nephrology"
+ },
+ "K36": {
+  "pmcid": "PMC13572208",
+  "dates": {
+   "epub": "2026-09-10",
+   "ppub": "2026-00-00"
+  },
+  "journal": "Surgical Case Reports"
+ },
+ "K37": {
+  "pmcid": "PMC13711107",
+  "dates": {
+   "epub": "2026-10-24",
+   "ppub": "2026-00-00"
+  },
+  "journal": "Surgical Case Reports"
+ },
+ "K38": {
+  "pmcid": "PMC13759370",
+  "dates": {
+   "pub": "2026-10-30",
+   "collection": "2026-00-00"
+  },
+  "journal": "Frontiers in Oncology"
+ },
+ "K39": {
+  "pmcid": "PMC12852388",
+  "dates": {
+   "pub": "2026-01-15",
+   "collection": "2025-00-00"
+  },
+  "journal": "Frontiers in Surgery"
+ },
+ "K40": {
+  "pmcid": "PMC8925188",
+  "dates": {
+   "epub": "2022-03-16",
+   "collection": "2022-00-00"
+  },
+  "journal": "BMC Gastroenterology"
+ },
+ "K41": {
+  "pmcid": "PMC11037925",
+  "dates": {
+   "pub": "2024-04-23",
+   "collection": "2024-04-00"
+  },
+  "journal": "Cureus"
+ },
+ "K42": {
+  "pmcid": "PMC13574222",
+  "dates": {
+   "pub": "2026-08-13",
+   "collection": "2026-08-00"
+  },
+  "journal": "Cureus"
+ },
+ "K43": {
+  "pmcid": "PMC10310902",
+  "dates": {
+   "collection": "2023-06-00",
+   "epub": "2023-05-13"
+  },
+  "journal": "International Journal of Surgery Case Reports"
+ },
+ "K44": {
+  "pmcid": "PMC12254028",
+  "dates": {
+   "epub": "2025-07-11",
+   "collection": "2025-01-00"
+  },
+  "journal": "European Journal of Pediatric Surgery Reports"
+ },
+ "K45": {
+  "pmcid": "PMC11997344",
+  "dates": {
+   "collection": "2025-04-00",
+   "epub": "2025-03-24"
+  },
+  "journal": "International Journal of Surgery Case Reports"
+ },
+ "K46": {
+  "pmcid": "PMC13106952",
+  "dates": {
+   "epub": "2026-04-21",
+   "ppub": "2026-00-00"
+  },
+  "journal": "Surgical Case Reports"
+ },
+ "K47": {
+  "pmcid": "PMC12183039",
+  "dates": {
+   "epub": "2025-06-09",
+   "collection": "2025-00-00"
+  },
+  "journal": "Frontiers in Medicine"
+ },
+ "K48": {
+  "pmcid": "PMC13043721",
+  "dates": {
+   "pub": "2026-03-02",
+   "collection": "2026-03-00"
+  },
+  "journal": "Cureus"
+ },
+ "K49": {
+  "pmcid": "PMC13476123",
+  "dates": {
+   "collection": "2026-08-00",
+   "epub": "2026-08-14"
+  },
+  "journal": "Journal of Surgical Case Reports"
+ },
+ "K50": {
+  "pmcid": "PMC13499947",
+  "dates": {
+   "pub": "2026-07-24",
+   "collection": "2026-07-00"
+  },
+  "journal": "Cureus"
+ },
+ "K51": {
+  "pmcid": "PMC13341630",
+  "dates": {
+   "pub": "2026-06-24",
+   "collection": "2026-00-00"
+  },
+  "journal": "Frontiers in Surgery"
+ },
+ "K52": {
+  "pmcid": "PMC13562380",
+  "dates": {
+   "collection": "2026-11-00",
+   "epub": "2026-09-01"
+  },
+  "journal": "Radiology Case Reports"
+ },
+ "K53": {
+  "pmcid": "PMC13572139",
+  "dates": {
+   "pub": "2026-08-31",
+   "collection": "2026-00-00"
+  },
+  "journal": "Frontiers in Surgery"
+ },
+ "K54": {
+  "pmcid": "PMC12917499",
+  "dates": {
+   "epub": "2026-02-17",
+   "ppub": "2026-00-00"
+  },
+  "journal": "Annals of Vascular Diseases"
+ },
+ "K55": {
+  "pmcid": "PMC13744425",
+  "dates": {
+   "pub": "2026-10-08",
+   "collection": "2026-10-00"
+  },
+  "journal": "Cureus"
+ },
+ "K56": {
+  "pmcid": "PMC13006037",
+  "dates": {
+   "collection": "2026-03-00",
+   "epub": "2026-03-22"
+  },
+  "journal": "Journal of Surgical Case Reports"
+ },
+ "K57": {
+  "pmcid": "PMC13308948",
+  "dates": {
+   "collection": "2026-06-00",
+   "epub": "2026-06-26"
+  },
+  "journal": "Journal of Surgical Case Reports"
+ },
+ "K58": {
+  "pmcid": "PMC13696224",
+  "dates": {
+   "pub": "2026-10-12",
+   "collection": "2026-00-00"
+  },
+  "journal": "Frontiers in Cardiovascular Medicine"
+ },
+ "K59": {
+  "pmcid": "PMC13549083",
+  "dates": {
+   "pub": "2026-08-06",
+   "collection": "2026-08-00"
+  },
+  "journal": "Cureus"
+ },
+ "K60": {
+  "pmcid": "PMC13229623",
+  "dates": {
+   "pub": "2026-05-20",
+   "collection": "2026-00-00"
+  },
+  "journal": "Frontiers in Cardiovascular Medicine"
+ },
+ "K61": {
+  "pmcid": "PMC11309585",
+  "dates": {
+   "pub": "2024-07-08",
+   "collection": "2024-07-00"
+  },
+  "journal": "Cureus"
+ },
+ "K62": {
+  "pmcid": "PMC12880796",
+  "dates": {
+   "pub": "2026-01-06",
+   "collection": "2026-01-00"
+  },
+  "journal": "Cureus"
+ },
+ "K63": {
+  "pmcid": "PMC13472604",
+  "dates": {
+   "pub": "2026-07-14",
+   "collection": "2026-07-00"
+  },
+  "journal": "Cureus"
+ },
+ "K64": {
+  "pmcid": "PMC8614163",
+  "dates": {
+   "pub": "2021-10-29",
+   "collection": "2021-10-00"
+  },
+  "journal": "Cureus"
+ },
+ "K65": {
+  "pmcid": "PMC9979928",
+  "dates": {
+   "collection": "2021-00-00",
+   "pub": "2021-04-22"
+  },
+  "journal": "POCUS Journal"
+ },
+ "K66": {
+  "pmcid": "PMC11212109",
+  "dates": {
+   "pub": "2024-05-28",
+   "collection": "2024-05-00"
+  },
+  "journal": "Cureus"
+ },
+ "K67": {
+  "pmcid": "PMC12266475",
+  "dates": {
+   "collection": "2025-08-00",
+   "epub": "2025-06-26"
+  },
+  "journal": "International Journal of Surgery Case Reports"
+ },
+ "K68": {
+  "pmcid": "PMC11612532",
+  "dates": {
+   "pub": "2024-11-02",
+   "collection": "2024-11-00"
+  },
+  "journal": "Cureus"
+ },
+ "K69": {
+  "pmcid": "PMC13219315",
+  "dates": {
+   "pub": "2026-05-15",
+   "collection": "2026-00-00"
+  },
+  "journal": "Frontiers in Surgery"
+ },
+ "K70": {
+  "pmcid": "PMC13181304",
+  "dates": {
+   "pub": "2026-04-17",
+   "collection": "2026-04-00"
+  },
+  "journal": "Cureus"
+ },
+ "K71": {
+  "pmcid": "PMC13241279",
+  "dates": {
+   "pub": "2026-06-05",
+   "collection": "2026-06-00"
+  },
+  "journal": "Cureus"
+ },
+ "K72": {
+  "pmcid": "PMC13268472",
+  "dates": {
+   "collection": "2026-06-12",
+   "epub": "2026-06-12"
+  },
+  "journal": "Medicine"
+ },
+ "K73": {
+  "pmcid": "PMC12274087",
+  "dates": {
+   "collection": "2025-00-00",
+   "epub": "2025-07-11"
+  },
+  "journal": "Case Reports in Ophthalmological Medicine"
+ },
+ "K74": {
+  "pmcid": "PMC12971070",
+  "dates": {
+   "ppub": "2025-09-00",
+   "epub": "2025-08-05"
+  },
+  "journal": "Surgeries"
+ },
+ "K75": {
+  "pmcid": "PMC11617787",
+  "dates": {
+   "pub": "2024-11-04",
+   "collection": "2024-11-00"
+  },
+  "journal": "Cureus"
+ }
+}

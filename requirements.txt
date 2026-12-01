@@ -1,0 +1,4 @@
+# runner, grader and scorer use the Python standard library only
+# the renderer (surgboardbench/render.py) also needs ffmpeg on PATH and:
+numpy>=1.26
+Pillow>=10.0

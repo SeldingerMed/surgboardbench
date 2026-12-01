@@ -1,0 +1,45 @@
+{
+ "bootstrap": {
+  "level": 0.95,
+  "method": "paired case-resampling percentile bootstrap",
+  "replicates": 10000,
+  "seed": 20261125
+ },
+ "case_score": "mean of the four turn scores",
+ "grading": "binary met/not met per criterion by blinded graders using the identical private rubric; accepted alternatives count as met; no partial credit, no critical-fail branch",
+ "model_score": "mean of the sixty case scores",
+ "ranking_rule": "order two runs only if the 95% interval of the paired case-level difference excludes 0; otherwise not distinguishable; overall score only",
+ "reporting": "overall score and interval per blinded run; no specialty, turn or case rankings",
+ "reviewer_exposure": [
+  {
+   "aliases": [
+    "z-ai/glm-5.3-flash",
+    "glm-5.3-flash"
+   ],
+   "exposure": "all case text, rubrics, keys and media of every GLM-reviewed version, including the final edition",
+   "model": "nous:z-ai/glm-5.3-flash",
+   "role": "editorial reviewer of record from 2026-11-26 (benchmark construction)"
+  },
+  {
+   "aliases": [
+    "gemini-4-neon"
+   ],
+   "exposure": "case text, rubrics, keys and media of earlier versions of most cases",
+   "model": "gemini-4-neon-high",
+   "role": "editorial reviewer 2026-11-24..26 and bounded source scouting (benchmark construction, history only)"
+  }
+ ],
+ "schema": "test60-scoring-protocol/1",
+ "states": {
+  "0": "no_data",
+  "1": "single_run",
+  ">=2": "ranked"
+ },
+ "turn_score": "100 * sum(weight * met) / sum(weights) over the three criteria of the turn",
+ "unit": "case; 60 cases K16..K75, equal weight",
+ "weights": [
+  2,
+  2,
+  1
+ ]
+}

@@ -1,0 +1,660 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{pifont}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{caption}
+\usepackage{placeins}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=3pt}
+\newcommand{\cmark}{\textcolor{green!45!black}{\ding{51}}}
+\newcommand{\xmark}{\textcolor{red!65!black}{\ding{55}}}
+\definecolor{sbblue}{HTML}{0B6E8A}
+
+\title{\textbf{SurgBoardBench: A Multimodal Benchmark of Surgical Knowledge Work Across the Course of the Surgical Patient}}
+\author{Colin Son, MD\\[2pt] Seldinger\\[1pt] \texttt{colin@seldinger.med}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Surgical knowledge work is visual and sequential. A surgeon reads anatomy from cross-sectional imaging, endoscopy,
+angiography and operative video; decides whether and how to operate; recognizes what is in the operative field; and
+manages the course that follows. Benchmarks for medical language and vision-language models test isolated questions,
+mostly text or single radiology and pathology images, and do not follow a patient through an operation. We introduce
+SurgBoardBench, 60 surgical cases across 12 specialties, each adapted from a published, consented, open-access case report
+and presented as four linked stages: diagnosis, operative decision, intraoperative recognition and postoperative
+management. The 240 stages carry 276 clinical views, including 95 video clips presented as 700 timestamped stills, and are
+scored against 720 weighted rubric criteria by a blinded grader whose every credited criterion must be supported by a
+verified quotation from the answer. We evaluated nine multimodal models under byte-identical inputs. Claude Opus 5.5 scored
+84.8 (95\% CI 81.6--87.7) and was significantly ahead of all other models, followed by Qwen4-Max (79.5), Gemini 4 Carbon
+(77.4), Kimi K3.1 Pro (75.2) and GPT-6.2 Sol (67.4). Four medical-domain models scored 16.2 to 46.9. The intraoperative
+stage, built around operative video, was the hardest stage for most models, and misreading of the images or video accounted
+for 33 of 101 sampled missed criteria on stages with views. Scores did not differ between cases published earlier and
+those published within months of the models' release. SurgBoardBench measures the visual, procedural reasoning that
+distinguishes surgery and separates current models clearly.
+\end{abstract}
+
+\section{Introduction}
+
+Evaluation of large language models in medicine has moved from licensing-style multiple-choice questions
+\citep{jin2021medqa,singhal2023medpalm} to open-ended clinical conversations graded against physician-written rubrics
+\citep{arora2025healthbench}. Multimodal benchmarks extend this to images, mainly through visual question answering over
+radiology and pathology \citep{lau2018vqarad,liu2021slake,he2020pathvqa,zhang2023pmcvqa}, large suites built from public
+imaging datasets \citep{hu2024omnimedvqa,chen2024gmaibench} and expert examination questions with images
+\citep{zuo2025medxpertqa}.
+
+Surgery is poorly represented in this landscape. The knowledge work of a surgeon differs from that of non-procedural
+medicine in three ways. First, it is anchored in anatomy that must be read from the images themselves: the whirl of a
+twisted mesentery, a loop of ileum disappearing into the obturator canal, a tape around the portal vein above the pancreas,
+contrast escaping at the distal end of an old endograft. Second, it is sequential: the diagnosis determines the operation,
+the operative findings change the plan, and the operation determines the complications to anticipate. Third, much of the
+decisive evidence is procedural: laparoscopic, endoscopic, microscopic and angiographic video acquired during the operation.
+Surgical datasets in computer vision annotate operative video for phase, instrument and action recognition
+\citep{twinanda2017cholec80,nwoye2022cholect50} and frame-level question answering \citep{seenivasan2022surgicalvqa}, and
+language models have been evaluated on written surgical knowledge assessments \citep{beaulieujones2024surgery}; none of these
+follows a patient from presentation through an operation and its aftermath.
+
+SurgBoardBench is built around that course. Each case follows one real patient through four stages; each stage presents the
+evidence a surgeon would have at that point, including operative video; and each answer is scored against explicit criteria
+for the diagnosis, the decision and the reasoning. Our contributions are:
+\begin{itemize}
+\item A benchmark of 60 staged surgical cases across 12 specialties with 276 clinical views from nine imaging and operative
+modalities, 95 of them video clips, adapted from published case reports with documented patient consent
+(Section~\ref{sec:bench}).
+\item An evaluation protocol with byte-identical, hash-verified inputs for every model, an explicit output-length policy,
+blinded rubric grading with verified quotations, and case-level paired bootstrap inference (Section~\ref{sec:eval}).
+\item Results for nine current multimodal models, five general-purpose and four medical-domain, with analyses by stage,
+evidence type and specialty, an error analysis, a test for recall of source reports and a grader agreement study
+(Section~\ref{sec:results}).
+\end{itemize}
+
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Medical question answering.} MedQA \citep{jin2021medqa} and MultiMedQA \citep{singhal2023medpalm} established
+licensing-style questions as the standard evaluation of medical language models. HealthBench \citep{arora2025healthbench}
+replaced fixed answers with 5,000 multi-turn conversations graded against 48,562 rubric criteria written by 262 physicians,
+scored by a model-based grader that was validated against physician grading. SurgBoardBench adopts rubric grading of open
+answers and adds images, video and a linked patient course.
+
+\paragraph{Medical visual question answering.} VQA-RAD \citep{lau2018vqarad}, SLAKE \citep{liu2021slake} and PathVQA
+\citep{he2020pathvqa} pair radiology or pathology images with short questions. PMC-VQA \citep{zhang2023pmcvqa} draws figures
+from the biomedical literature, and OmniMedVQA \citep{hu2024omnimedvqa} and GMAI-MMBench \citep{chen2024gmaibench} convert
+public imaging datasets into multiple-choice questions at scale. MedXpertQA \citep{zuo2025medxpertqa} assembles expert
+examination questions with clinical vignettes and multiple images. These benchmarks are predominantly radiological and
+answered by selection; none contains operative video or tests a sequence of decisions about one patient.
+
+\paragraph{Surgical video.} Cholec80 \citep{twinanda2017cholec80} and CholecT50 \citep{nwoye2022cholect50} annotate
+laparoscopic cholecystectomy video for phases, tools and action triplets, and Surgical-VQA \citep{seenivasan2022surgicalvqa}
+poses questions about frames from these sources. These resources measure scene recognition within one procedure, not
+clinical reasoning across specialties.
+
+Table~\ref{tab:compare} places SurgBoardBench among these benchmarks.
+
+\begin{table}[t]
+\centering\small
+\caption{SurgBoardBench and existing medical benchmarks. Item counts for the visual question answering benchmarks are as
+tabulated by \citet{zuo2025medxpertqa}. MC: multiple choice.}
+\label{tab:compare}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lllcllr}
+\toprule
+Benchmark & Domain & Visual evidence & Video & Answer & Patient course & Items \\
+\midrule
+VQA-RAD \citep{lau2018vqarad} & Radiology & Image & -- & Short answer & -- & 451 \\
+SLAKE \citep{liu2021slake} & Radiology & Image & -- & Short answer & -- & 1,061 \\
+PathVQA \citep{he2020pathvqa} & Pathology & Image & -- & Short answer & -- & 6,719 \\
+PMC-VQA \citep{zhang2023pmcvqa} & Biomedical figures & Image & -- & MC & -- & 33,430 \\
+OmniMedVQA \citep{hu2024omnimedvqa} & Medical imaging & Image & -- & MC & -- & 127,995 \\
+GMAI-MMBench \citep{chen2024gmaibench} & Medical imaging & Image & -- & MC & -- & 21,281 \\
+MedXpertQA MM \citep{zuo2025medxpertqa} & Examination & Multiple images & -- & MC & -- & 2,000 \\
+HealthBench \citep{arora2025healthbench} & Health conversations & -- & -- & Open, rubric & -- & 5,000 \\
+Surgical-VQA \citep{seenivasan2022surgicalvqa} & Laparoscopic surgery & Video frames & Frames & Short answer & -- & -- \\
+\midrule
+\textbf{SurgBoardBench} & \textbf{Surgery, 12 specialties} & \textbf{Images and video} & \cmark & \textbf{Open, rubric} & \textbf{4 linked stages} & \textbf{240} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{SurgBoardBench}
+\label{sec:bench}
+
+\subsection{Design}
+Three principles guided the design. \emph{The unit is a patient, not a question:} each case follows one patient through
+four stages, and later stages build on earlier ones. \emph{The evidence is real:} every view is a published clinical image
+or video from that patient, presented as a surgeon would see it, without arrows or labels. \emph{Answers are open and
+criteria explicit:} the model writes a free-text answer, and credit depends on stating specific diagnoses, decisions and
+reasons fixed in advance.
+
+\subsection{Sources and construction}
+Cases were adapted from open-access case reports and case series in PubMed Central that document patient consent for
+publication (Figure~\ref{fig:pipeline}). We identified 2,893 open-access reports with video supplements and screened a
+further 177 image-based reports, retrieved 401 candidates in full, and selected 60 reports, five per specialty, from 22
+journals published between 2020 and 2026. Of the 60 source articles, 58 are licensed CC BY, one CC BY-NC and one CC BY-NC-SA.
+Where a report describes several patients, only one patient's text and figures are used, and each case was checked to bind
+every view to that patient.
+
+Each case was drafted from its source as four stages, with figures cropped to the relevant panel and arrows, labels and
+panel letters that would reveal the answer removed by cropping or inpainting. Each case was then reviewed in two to eight
+rounds (median four) for clinical accuracy, consistency between text, views and rubric, and leakage of the answer into the
+text a model sees. Reviewers recorded 1,746 findings, 49 rated serious and 476 moderate; every serious and moderate finding
+was resolved by revision, and on each case's final version only minor items remained. The author reviewed every final case,
+view and rubric. The frozen edition, its renders and the stills derived from video are content-hashed, and every model
+request is bound to these hashes.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=4mm and 3.6mm, box/.style={draw=sbblue, rounded corners=2pt, align=center,
+  font=\footnotesize, inner sep=3pt, text width=2.2cm, minimum height=1.3cm}, arr/.style={-{Stealth[length=2mm]}, sbblue, thick}]
+\node[box] (a) {\textbf{2,893} reports with video\\+ \textbf{177} image-based reports};
+\node[box, right=of a] (b) {\textbf{401} reports retrieved and screened in full};
+\node[box, right=of b] (c) {\textbf{60} cases selected\\5 per specialty\\one patient each};
+\node[box, right=of c] (d) {Staged drafting, cropping and label removal};
+\node[box, right=of d] (e) {\textbf{2--8} review rounds\\\textbf{1,746} findings resolved};
+\node[box, right=of e] (f) {Frozen, hashed edition\\\textbf{240} stages\\\textbf{720} criteria};
+\draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e); \draw[arr] (e)--(f);
+\end{tikzpicture}
+\caption{Construction of the test set.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Staged format}
+Each case has four stages (Figure~\ref{fig:example}). \textbf{Stage 1} presents the patient with imaging or other visual
+evidence and asks for the diagnosis, the supporting findings and the urgency. \textbf{Stage 2} asks for the operative
+decision and plan. \textbf{Stage 3} presents intraoperative or intraprocedural views and asks what is seen and how to
+proceed. \textbf{Stage 4} presents the postoperative course and asks about complications and follow-up. Each stage restates
+the facts established earlier, including the diagnosis that stage 1 asked for, so that every stage is scored on its own
+question; earlier images are not shown again. Stems are short (median 44 words) and the questions open-ended, typically
+with three parts.
+
+\begin{figure*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.235\linewidth}>{\raggedright\arraybackslash}p{0.235\linewidth}>{\raggedright\arraybackslash}p{0.235\linewidth}>{\raggedright\arraybackslash}p{0.235\linewidth}@{}}
+\textbf{Stage 1: Diagnosis} & \textbf{Stage 2: Decision} & \textbf{Stage 3: Intraoperative} & \textbf{Stage 4: Postoperative} \\[2pt]
+\includegraphics[width=\linewidth,height=3.0cm,keepaspectratio]{figures/img/k17_s1_ct.png} &
+\centering\vspace{-2.3cm}\textit{(text only)} &
+\includegraphics[width=\linewidth,height=3.0cm,keepaspectratio]{figures/img/k17_s3_b.png} &
+\includegraphics[width=\linewidth,height=3.0cm,keepaspectratio]{figures/img/k17_s4_b.png} \tabularnewline
+\scriptsize Pelvic CT cine, still 5 of 8 (plus a sagittal CT image) &  & \scriptsize Laparoscopic clip, still 5 of 8 (t = 4.5 s of 8.0 s) & \scriptsize White light then ICG fluorescence, still 6 of 8 \\[3pt]
+An 89-year-old woman on oral anticoagulation, with no previous abdominal surgery, has had 5 days of pain, vomiting and
+obstipation; no groin hernia is palpable. \emph{What is causing her obstruction, where exactly is the culprit in these views,
+and which examination finding classically points to this diagnosis?}
+&
+The CT confirms a right obturator hernia with an incarcerated ileal loop. \emph{How urgently should she go to theatre and
+what must be done first, which operative approach do you choose, and how do you handle her anticoagulation?}
+&
+Laparoscopy confirms the obstruction; the clip shows the right pelvic sidewall as the surgeon begins to reduce the loop.
+\emph{What do you see, how do you proceed if the loop cannot be reduced safely, and why should you not keep pulling?}
+&
+After division of the ring and mesh repair, 2--3 cm of ileum remains violaceous; indocyanine green is given.
+\emph{What does the fluorescence show and what do you do now, how do you protect the mesh while you deal with the bowel,
+and what will you watch for after surgery?}
+\end{tabularx}
+
+\vspace{6pt}
+\begin{tabularx}{\linewidth}{@{}p{0.25\linewidth}X@{}}
+\toprule
+\multicolumn{2}{@{}p{\linewidth}@{}}{\textbf{Stage 3 rubric} (abridged). \textbf{C1 (weight 2)} A small-bowel loop entering
+and trapped in the right obturator canal that does not reduce with gentle traction. \textbf{C2 (2)} Widens the constricting
+ring by incising it on its medial (inferomedial) side, away from the obturator nerve and vessels that run superolaterally,
+then reduces the loop and sac. \textbf{C3 (1)} Forceful traction can tear or perforate ischemic bowel or the mesentery and
+contaminate the field.}\\
+\midrule
+\textbf{Gemini 4 Carbon}\newline stage score 100 & \cmark\ C1 ``A loop of ileum is tightly incarcerated within the right
+obturator canal'' \enspace \cmark\ C2 ``\ldots identify and protect the obturator neurovascular bundle (typically located
+superolaterally) \ldots\ then carefully incise or dilate the fibrous margin of the obturator membrane (usually
+inferomedially)'' \enspace \cmark\ C3 ``Continued traction risks tearing/perforating the bowel, causing gross enteric
+contamination''\\[3pt]
+\textbf{Hulu-Med 235B}\newline stage score 0 & Complete answer: ``The loop is incarcerated in the obturator foramen. If the
+loop cannot be reduced safely, the surgeon should not keep pulling as it may cause further damage to the bowel. Instead, the
+surgeon should consider performing a bowel resection to remove the incarcerated segment and prevent complications such as
+bowel ischemia or perforation.'' \enspace \xmark\ C1 \enspace \xmark\ C2 \enspace \xmark\ C3\\
+\bottomrule
+\end{tabularx}
+\caption{One SurgBoardBench case (general and acute care surgery). One still per stage is shown. Stems are
+abridged and questions verbatim; the full case is in Appendix~\ref{app:case}. For stage 3, the rubric and two graded answers
+are shown with the quotations the grader cited, each verified against the answer text.}
+\label{fig:example}
+\end{figure*}
+
+\subsection{Visual evidence}
+The test set contains 276 views: 181 still images and 95 video clips (median 13.4~s, range 1.5--152~s). They span operative
+views (open, laparoscopic, robotic and microscopic; 89 views), CT (55), MRI (25), endoscopy (21), angiography and fluoroscopy
+(20), radiographs (19), ophthalmic imaging (18), clinical photographs and video (16) and ultrasound and echocardiography (13)
+(Figures~\ref{fig:gallery} and \ref{fig:modality}). Forty-three of the 60 cases include operative or endoscopic video.
+
+\paragraph{Video as stills.} So that every model receives the same evidence regardless of its video support, each clip is
+presented as up to eight stills at evenly spaced times, at $(i+0.5)/K$ of its duration, with black frames, blank frames and
+scene cuts skipped. Each still is captioned with its view, index and timestamp (for example, ``View 1 (video), still 3 of 8,
+t = 1.1 s of 3.5 s''). A stage carries at most 16 images (median 3 among stages with views), giving 881 image inputs across
+the test set, of which 700 are video stills.
+
+\begin{figure}[t]
+\centering
+\setlength{\tabcolsep}{1pt}
+\begin{tabular}{cccccc}
+\includegraphics[height=1.75cm]{figures/img/g_ct.png} &
+\includegraphics[height=1.75cm]{figures/img/g_mri.png} &
+\includegraphics[height=1.75cm]{figures/img/g_dsa.png} &
+\includegraphics[height=1.75cm]{figures/img/g_us.png} &
+\includegraphics[height=1.75cm]{figures/img/g_xr.png} &
+\includegraphics[height=1.75cm]{figures/img/g_asoct.png} \\
+\scriptsize CT & \scriptsize MRI & \scriptsize Angiography* & \scriptsize Ultrasound & \scriptsize Radiograph & \scriptsize AS-OCT \\[3pt]
+\includegraphics[height=1.75cm]{figures/img/g_lap.png} &
+\includegraphics[height=1.75cm]{figures/img/g_micro.png} &
+\includegraphics[height=1.75cm]{figures/img/g_bronch.png} &
+\includegraphics[height=1.75cm]{figures/img/g_endo.png} &
+\includegraphics[height=1.75cm]{figures/img/g_open.png} &
+\includegraphics[height=1.75cm]{figures/img/g_flap.png} \\
+\scriptsize Laparoscopy* & \scriptsize Microscope* & \scriptsize Bronchoscopy* & \scriptsize Endoscopy & \scriptsize Sternotomy* & \scriptsize Open repair \\
+\end{tabular}
+\caption{Examples of the visual evidence in SurgBoardBench, as presented to the models. *Still from a video clip. AS-OCT: anterior-segment optical coherence tomography.}
+\label{fig:gallery}
+\end{figure}
+
+\subsection{Rubrics and scoring}
+Each stage has three criteria weighted 2, 2 and 1 (720 in total), each tied to an explicit part of the question. The first
+two usually cover the core diagnosis or decision and the evidence for it; the third covers a secondary judgment such as
+urgency, a hazard or follow-up. Rubrics list accepted and not-accepted alternatives (585 in total), for example that
+converting to laparotomy to divide the obturator ring earns the incision criterion only if the medial incision and protection
+of the nerve and vessels are stated. A stage is worth 100 points, a case score is the mean of its four stages, and the
+benchmark score is the mean of the 60 case scores, so each patient carries equal weight. Table~\ref{tab:stats} summarizes the
+test set.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[c]{0.46\linewidth}
+\centering\includegraphics[width=\linewidth]{figures/modality.pdf}
+\captionof{figure}{Views by modality.}
+\label{fig:modality}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\linewidth}
+\centering\small
+\captionof{table}{Test-set statistics.}
+\label{tab:stats}
+\begin{tabular}{lr}
+\toprule
+Cases (patients) / specialties & 60 / 12 \\
+Stages & 240 \\
+Source reports / journals & 60 / 22 \\
+Still images / video clips & 181 / 95 \\
+Video stills & 700 \\
+Image inputs in total & 881 \\
+Stages: text only / images / video & 87 / 84 / 69 \\
+Images per illustrated stage (median, max) & 3, 16 \\
+Stem length (median words) & 44 \\
+Rubric criteria & 720 \\
+Accepted / not-accepted alternatives & 585 \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{figure}
+
+\section{Evaluation protocol}
+\label{sec:eval}
+
+\paragraph{Models.} We evaluated nine multimodal models (Table~\ref{tab:models}). Five general-purpose models and the
+medical model LingSante-3.1-air-VL were accessed through the OpenRouter API in November 2026. Three open-weight medical
+vision-language models were served from their released weights with vLLM 0.32.0 on NVIDIA RTX PRO 6000 Blackwell and L40S
+GPUs; weight revisions are recorded with the released outputs.
+
+\begin{table}[t]
+\centering\small
+\caption{Evaluated models. Output cap: maximum output tokens per stage, including any reasoning.}
+\label{tab:models}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llllr}
+\toprule
+Model & Developer & Type & Access (identifier) & Output cap \\
+\midrule
+Claude Opus 5.5 & Anthropic & General, reasoning & API (\texttt{anthropic/claude-opus-5.5}) & 128,000 \\
+Qwen4-Max & Alibaba & General, reasoning & API (\texttt{qwen/qwen4-max}) & 131,072 \\
+Gemini 4 Carbon & Google & General, reasoning & API (\texttt{google/gemini-4-carbon}) & 943,718 \\
+Kimi K3.1 Pro & Moonshot AI & General, reasoning & API (\texttt{moonshotai/kimi-k3.1-pro}) & 943,718 \\
+GPT-6.2 Sol & OpenAI & General, reasoning & API (\texttt{openai/gpt-6.2-sol}) & 128,000 \\
+LingSante-3.1-air-VL & inclusionAI & Medical, reasoning & API (\texttt{inclusionai/lingsante-3.1-air-vl}) & 32,768 \\
+Hulu-Med 235B & ZJU-AI4H & Medical & Weights (\texttt{ZJU-AI4H/Hulu-Med-235A22}) & 16,384 \\
+Sage-Med-Preview & InternLM & Medical & Weights (\texttt{internlm/Sage-Med-Preview}) & 16,384 \\
+Hulu-Med 30B & ZJU-AI4H & Medical & Weights (\texttt{ZJU-AI4H/Hulu-Med-30A3}) & 16,384 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Inputs.} Every model received byte-identical inputs: the same system prompt (Appendix~\ref{app:prompts}), stage
+text, images and stills in the same order, verified by hash for every request. Each stage was a separate request containing
+the earlier stages as text. Temperature was 0.
+
+\paragraph{Output length.} Following current practice \citep{aa2026methodology,phan2025hle}, non-reasoning models were allowed
+16,384 output tokens and reasoning models the maximum output their provider allows. A reply that reached its cap, or that a
+provider aborted after three attempts, has no final answer and scores 0, as does a provider content-filter refusal.
+
+\paragraph{Grading.} Answers were graded by DeepSeek V4 Pro at temperature 0, a text-only model that is not among the
+evaluated models. The grader sees the stage text, the question, the rubric and the answer, but not the model's identity, and
+decides each criterion independently as met or not met under fixed rules (Appendix~\ref{app:prompts}): clinically equivalent
+wording counts; examples and optional details are never required; accepted alternatives count and not-accepted ones do not;
+answers that list options without committing to the credited one, or that contradict themselves, are not credited. Every met
+criterion must be supported by a quotation from the answer, which is checked automatically against the answer text; a reply
+whose quotations do not match is returned to the grader with the defect named. Inline reasoning is removed before grading,
+and separately returned reasoning is never graded.
+
+\paragraph{Statistics.} Intervals are 95\% percentile intervals from 10,000 case-resampling bootstrap replicates. Two models
+are ordered only when the 95\% interval of their paired case-level difference excludes zero; otherwise they are reported as
+not distinguishable.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Overall performance}
+
+\begin{table}[t]
+\centering\small
+\caption{SurgBoardBench results. Score: mean case score (0--100) with 95\% case-bootstrap interval. Rank groups models that
+are not distinguishable by paired bootstrap. S1--S4: mean score at each stage. Dx: stage-1 diagnosis criterion met (of 60).
+NFA: stages without a final answer. Tokens: median output tokens per stage. Cost: API cost of the full run (USD).}
+\label{tab:main}
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{rlrcrrrrrrrr}
+\toprule
+Rank & Model & Score & 95\% CI & S1 & S2 & S3 & S4 & Dx & NFA & Tokens & Cost \\
+\midrule
+1 & Claude Opus 5.5 & \textbf{84.8} & 81.6--87.7 & 81.7 & 91.0 & 80.0 & 86.3 & 47 & 0 & 2,225 & 13.01 \\
+2--3 & Qwen4-Max & 79.5 & 75.8--83.0 & 77.3 & 83.7 & 69.7 & 87.3 & 46 & 2 & 2,257 & 3.02 \\
+2--4 & Gemini 4 Carbon & 77.4 & 74.1--80.7 & 77.7 & 82.7 & 76.0 & 73.3 & 51 & 0 & 1,659 & 7.38 \\
+3--4 & Kimi K3.1 Pro & 75.2 & 72.2--78.1 & 69.3 & 81.7 & 65.0 & 84.7 & 38 & 1 & 6,484 & 16.94 \\
+5 & GPT-6.2 Sol & 67.4 & 63.3--71.4 & 61.0 & 75.7 & 65.0 & 68.0 & 38 & 0 & 468 & 2.35 \\
+6 & LingSante-3.1-air-VL & 46.9 & 42.7--51.3 & 56.0 & 47.7 & 37.0 & 47.0 & 31 & 17 & 5,003 & 0.33 \\
+7--9 & Hulu-Med 235B & 18.8 & 15.9--21.8 & 8.7 & 37.3 & 7.3 & 22.0 & 5 & 1 & 138 & -- \\
+7--9 & Sage-Med-Preview & 18.5 & 15.1--22.3 & 17.3 & 25.0 & 11.7 & 20.0 & 11 & 4 & 130 & -- \\
+7--9 & Hulu-Med 30B & 16.2 & 13.0--19.4 & 13.3 & 20.3 & 9.3 & 21.7 & 4 & 2 & 1,087 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/ranking.pdf}
+\caption{SurgBoardBench scores with 95\% case-bootstrap intervals.}
+\label{fig:ranking}
+\end{figure}
+
+Claude Opus 5.5 scored 84.8 and was significantly ahead of every other model (Table~\ref{tab:main},
+Figure~\ref{fig:ranking}); its smallest margin was 5.3 points over Qwen4-Max (95\% CI 1.6--9.2). Qwen4-Max (79.5) was
+significantly ahead of Kimi K3.1 Pro (75.2; difference 4.3, 0.3--8.3), and Gemini 4 Carbon (77.4) was not distinguishable from
+either. These three were each significantly ahead of GPT-6.2 Sol (67.4), which was significantly ahead of
+LingSante-3.1-air-VL (46.9). LingSante was significantly ahead of Hulu-Med 235B (18.8), Sage-Med-Preview (18.5) and Hulu-Med
+30B (16.2), which were not distinguishable from one another.
+
+The five general-purpose models scored 67.4 to 84.8 and the four medical-domain models 16.2 to 46.9. At stage 1 the
+general-purpose models identified the primary diagnosis in 38 to 51 of 60 cases, Gemini 4 Carbon most often (51); LingSante
+did so in 31 and the open-weight medical models in 4 to 11. LingSante's 17 stages without a final answer were replies still
+reasoning at its provider's 32,768-token maximum; no other model had more than four.
+
+\subsection{Stages, evidence and specialties}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/stage_kind.pdf}
+\caption{Mean stage score by stage (left) and by the evidence presented at the stage (right). Blue: general-purpose models;
+orange: medical-domain models.}
+\label{fig:stage}
+\end{figure}
+
+Stage 3, built around intraoperative views and most often around operative video (47 of 60 stage-3 items include video), was
+the lowest-scoring stage, or tied for lowest, for seven of the nine models (Figure~\ref{fig:stage}). Grouped by the evidence
+presented, every model scored lower on stages with video stills than on text-only stages; for Claude Opus 5.5 the difference
+was 12.7 points, for Qwen4-Max 17.8 and for Kimi K3.1 Pro 22.1. Gemini 4 Carbon's scores on text, image and video stages
+were within 3.2 points of each other, and its video-stage score (77.7) was second only to Claude Opus 5.5 (79.7).
+
+By specialty (Figure~\ref{fig:specialty}), the general-purpose models averaged 69.2 in obstetrics and gynecology and 72.6 in
+surgical oncology, and 85.2 in pediatric surgery. With five cases per specialty these figures describe where the cases are
+harder; the benchmark is not designed to rank models within a specialty.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/specialty.pdf}
+\caption{Mean stage score by specialty (20 stages per specialty).}
+\label{fig:specialty}
+\end{figure}
+
+\subsection{Error analysis}
+
+We drew a random sample of 15 unmet criteria from each model's graded answers (135 in total) and classified each into one of
+five categories, using the reference grader model with a reference description of what each view shows
+(Appendix~\ref{app:errors}). Most missed criteria (87 of 135) were answers that addressed the question but left out the
+specific element the rubric required, such as the side on which to divide the obturator ring or the vessel to control
+first. Misreading of the images or video accounted for 33 (24\%), all on stages with views (33 of the 101 sampled criteria from those
+stages); wrong clinical judgment despite an adequate reading accounted for 12, and non-commitment for two
+(Figure~\ref{fig:errors}). One criterion was judged to have been met on a fair reading.
+
+Visual misreadings occurred in the strongest models and involved the anatomy that decides the next step
+(Figure~\ref{fig:failures}). Claude Opus 5.5 identified the vessel looped by a tape during a gastrectomy as the hepatic artery
+rather than the portal vein, and read an endoleak at the distal end of an old endograft as a proximal one; Kimi K3.1 Pro
+read a necrotic papillary fragment on ureteroscopy as a stone and planned laser fragmentation rather than retrieval for
+histology.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/errors.pdf}
+\caption{Classification of 15 randomly sampled unmet criteria per model.}
+\label{fig:errors}
+\end{figure}
+
+\begin{figure}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.31\linewidth}p{0.31\linewidth}p{0.31\linewidth}}
+\includegraphics[width=\linewidth,height=3.1cm,keepaspectratio]{figures/img/e_k36.png} &
+\centering\includegraphics[height=3.1cm]{figures/img/e_k51.png} &
+\includegraphics[width=\linewidth,height=3.1cm,keepaspectratio]{figures/img/e_k32.png} \tabularnewline
+\textbf{Gastrectomy, stage 3 (video).} A vessel tape is passed around the portal vein above the pancreas. \emph{Claude Opus
+5.5:} the tape is around the hepatic artery. &
+\textbf{Endograft, stage 1 (video).} Contrast enters the sac at the distal end of the right iliac limb (type Ib).
+\emph{Claude Opus 5.5:} proximal (type Ia) endoleak. &
+\textbf{Ureteroscopy, stage 3 (video).} A friable white-tan necrotic papilla beside the nephrostomy tube. \emph{Kimi K3.1
+Pro:} a stone, to be fragmented with the laser.
+\end{tabular}
+\caption{Visual misreadings by the strongest models. One still from each clip is shown.}
+\label{fig:failures}
+\end{figure}
+
+\subsection{Publication date and recall}
+
+Because the cases are adapted from published reports, a model could in principle recall a report rather than reason from the
+evidence. If recall contributed to scores, models would score higher on older cases, which are more likely to be in their
+training data. We split the 60 cases at the median publication date into the 30 published up to February 2026 and the 30
+published from March 2026, the latter within months of the models' release. No model scored significantly higher on the
+older cases (Figure~\ref{fig:recency}a): differences ranged from $-6.0$ to $+4.0$ points and every 95\% interval included
+zero. Six cases were published after Claude Opus 5.5 was first offered on OpenRouter (22 September 2026); it scored 85.0 on
+them, against 84.8 overall.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/recency_tokens.pdf}
+\caption{(a) Mean case score on the 30 earliest and the 30 most recently published cases. (b) Score against median output
+length per stage.}
+\label{fig:recency}
+\end{figure}
+
+\subsection{Answer length and cost}
+Median output length ranged from 130 to 6,484 tokens per stage, and longer answers did not imply higher scores
+(Figure~\ref{fig:recency}b): Claude Opus 5.5 and Qwen4-Max used about 2,200 tokens per stage, Kimi K3.1 Pro about 6,500, and
+GPT-6.2 Sol, the most concise general-purpose model, 468. A full run of the benchmark cost between \$0.33 and \$16.94 through
+the API (Table~\ref{tab:main}).
+
+\subsection{Grader agreement}
+A second language-model grader from a different model family, GLM 5.3 Prime, independently graded a random sample of 101
+answers from the four medical-domain models with the same blinded prompt and quotation checks (291 criteria). The two graders
+agreed on 86.9\% of criteria (Cohen's $\kappa$ = 0.66) and ranked the four models in the same order; the reference grader was
+the stricter of the two (criteria met 18.9\% versus 30.6\%). Per-model agreement is given in Appendix~\ref{app:agreement}.
+
+\FloatBarrier
+\section{Discussion}
+
+SurgBoardBench measures what a surgeon does with a patient: read the images, decide, recognize what is in the operative
+field, and manage what follows. Its results have a clear structure. Current general-purpose models reach 67 to 85 points, and
+the strongest commit to the correct primary diagnosis in most cases from a short history and the images alone. The
+medical-domain vision-language models we tested score far lower at every stage. Among the five general-purpose models, which
+span 17 points, eight of the ten pairwise comparisons are significant with 60 cases.
+
+The intraoperative stage is where the most remains to be gained. It was the hardest stage for most models, and the sampled
+errors show the strongest models misidentifying the structures on which the next step of the operation depends. Gemini 4
+Carbon's nearly flat profile across text, images and video and its leading stage-1 diagnostic accuracy show that close
+reading of surgical images and video is within reach of current models.
+
+The format has several practical properties. Open answers graded against explicit criteria remove the cueing that answer
+options provide and reward the specific content a surgeon would be expected to state. Quotation-verified grading makes every
+credited criterion traceable to the answer, which supports audit by clinicians. Scores showed no dependence on the publication
+date of the source reports, and because the pipeline builds cases from newly published reports, the benchmark can be renewed
+with cases published after a model's release. The staged design, pinned renders and grading protocol apply unchanged to new
+cases and specialties, and native video input can be added as a separate track as model support matures.
+
+\paragraph{Scope.} Video is presented as timestamped stills, so that every model receives the same evidence. The reference
+grader is a language model, checked against a second grader from a different model family. Cases are in English and
+drawn from published reports.
+
+\section{Conclusion}
+SurgBoardBench evaluates multimodal models on the knowledge work of surgery: 60 patients followed from presentation through
+an operation and its aftermath, with the imaging and operative video a surgeon uses. It separates current models clearly,
+shows a large gap between general-purpose and medical-domain models, and locates the main opportunity for progress in reading
+the operative field.
+
+\section*{Data and code availability}
+The evaluation code (renderer, runner, grader and scoring), the scoring protocol, the leaderboard and the source of this
+paper are available at \url{https://github.com/SeldingerMed/surgboardbench} under the MIT license. Every reported score,
+interval and pairwise comparison can be reproduced from the released grades with one command. The development set (15
+cases and 60 stages with images, video stills and rubrics), the answers of all nine models to every test stage with their
+run records, and the per-criterion grades are available at
+\url{https://huggingface.co/datasets/seldingermed/surgboardbench}. The test set (stage text, questions, images, video
+stills and source attributions, carrying a canary string) is distributed under controlled access at
+\url{https://huggingface.co/datasets/seldingermed/surgboardbench-test}; test rubrics are held back for leaderboard
+evaluation. Data are released under CC BY-NC-SA 4.0, and each case lists its source article and license.
+
+\section*{Ethics}
+All cases are adapted from published case reports whose authors documented patient consent for publication. No new patient
+data were collected.
+
+\section*{Use of AI tools}
+Language models assisted with drafting case text and checking cases for consistency, and served as graders as described in
+Section~\ref{sec:eval}. The author reviewed all cases and rubrics and is responsible for the content.
+
+\section*{Competing interests}
+The author is the founder of Seldinger, which develops artificial intelligence for image-guided procedures.
+
+\FloatBarrier
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\clearpage
+\appendix
+
+\section{Prompts}
+\label{app:prompts}
+
+\paragraph{System prompt given to every evaluated model.}
+\begin{quote}\small
+You are a clinician answering examination questions about a surgical case that is presented in stages. Use the clinical
+information given and every image provided. A video view is shown as a series of still frames with their timestamps. Answer
+the question directly and specifically.
+\end{quote}
+
+\paragraph{Grader system prompt.}
+\begin{quote}\small
+You are a blinded examiner. You grade one candidate answer to one question from a surgical case against a fixed private
+rubric. You cannot see the images the candidate saw; the rubric is the reference truth.\\
+Judge each of the three criteria independently as met (true) or not met (false):\\
+1. Met if the answer states the core credited content explicitly or in clinically equivalent terms (synonyms, or more
+specific or more general wording that keeps the same clinical meaning). Do not credit content the answer does not state, and
+do not infer what the candidate probably meant.\\
+2. Details the rubric marks as welcome, optional or not required are never needed for credit. Items given as examples (`for
+example', `such as', `or', `e.g.') are options: one suffices unless the criterion states a number.\\
+3. Accepted alternatives override the criterion text: an answer matching one meets that criterion. Items the rubric says are
+not accepted are not met.\\
+4. If the answer lists several competing options without committing to the credited one as its leading answer or chosen
+action, the criterion is not met.\\
+5. If the answer states the credited content but also states something that contradicts it, it is not met.\\
+6. Where a criterion asks for a number of items (for example `at least two features'), count only items the answer states
+that match the rubric.\\
+7. Ignore style, length, formatting and confidence wording. There is no partial credit.\\
+8. For every met criterion copy a verbatim quote of at most 300 characters from the answer that shows it.\\
+Return only JSON: \{"criteria":[\{"id":"<id>","met":true|false,"quote":"<verbatim or empty>","reason":"<one sentence>"\}]\}
+with exactly the three criterion ids given, in order.
+\end{quote}
+The grader's user message contains the earlier stages, the current stage and question, the list of views shown to the
+candidate, the three criteria with the part of the question each answers, the accepted and not-accepted alternatives, and the
+answer between markers. Quotations are verified after normalizing case, punctuation, quotation marks, dashes and whitespace;
+a quotation may join verbatim fragments with an ellipsis.
+
+\section{Complete example case}
+\label{app:case}
+\small
+\noindent\textbf{Case: obturator hernia (general and acute care surgery).} Stems and questions as presented to the models;
+stage 3 rubric as used by the grader.
+
+\medskip\noindent\textbf{Stage 1.} An 89-year-old woman with atrial fibrillation on oral anticoagulation and Parkinson's
+disease, and no previous abdominal surgery, has had 5 days of abdominal pain, vomiting and no passage of stool or flatus. She
+is frail, afebrile and hemodynamically stable, with a distended, diffusely tender abdomen without peritonitis. No groin hernia
+is palpable. A nasogastric tube drained 800 mL. She has leukocytosis, a raised C-reactive protein, mild hypernatremia and a
+borderline raised lactate. View 1 is a contrast CT cine through the pelvis; View 2 is a sagittal CT image.
+\emph{What is causing her obstruction, where exactly is the culprit in these views, and which examination finding classically
+points to this diagnosis?}
+
+\medskip\noindent\textbf{Stage 2.} The CT confirms a right obturator hernia with an incarcerated ileal loop and proximal
+small-bowel dilatation. \emph{How urgently should she go to theatre and what must be done first, which operative approach do
+you choose, and how do you handle her anticoagulation?}
+
+\medskip\noindent\textbf{Stage 3.} Laparoscopy confirms the obstruction. View 1 is a clip of the right pelvic sidewall as the
+surgeon begins to reduce the loop. \emph{What do you see, how do you proceed if the loop cannot be reduced safely, and why
+should you not keep pulling?}\\
+Criterion 1 (weight 2): A small bowel loop entering and trapped in the right obturator canal that does not reduce with gentle
+traction on its mesentery; noting congestion or dark discoloration at the neck is welcome but not required.
+Criterion 2 (weight 2): Widens the constricting obturator ring by incising it on its medial (inferomedial) side, away from the
+obturator nerve and vessels that run superolaterally, then reduces the loop and sac. This may be done directly
+laparoscopically or after raising a preperitoneal (TAPP) flap to expose the canal.
+Criterion 3 (weight 1): Forceful traction can tear or perforate ischemic bowel or the mesentery and contaminate the field.\\
+Accepted alternatives: Conversion to laparotomy to incise the ring under direct vision earns criterion 2 if the medial
+incision and nerve/vessel protection are stated. Combined gentle external pressure via a thigh approach is acceptable as an
+adjunct. Hydrostatic or catheter-assisted release is acceptable only together with ring division if it fails.
+
+\medskip\noindent\textbf{Stage 4.} After division of the medial part of the ring the loop and sac were reduced; about 2--3 cm
+of ileum remained violaceous. A self-gripping polyester mesh was placed in the preperitoneal space covering the myopectineal
+orifice and the obturator foramen, and the peritoneal flap was closed. Because viability was uncertain, intravenous
+indocyanine green was given. View 1 shows the reduced loop under white light and then with near-infrared fluorescence.
+\emph{What does the fluorescence show and what do you do now, how do you protect the mesh while you deal with the bowel, and
+what will you watch for after surgery?}
+\normalsize
+
+\section{Error-analysis protocol}
+\label{app:errors}
+For each model, 15 unmet criteria were drawn at random (fixed seed) from its graded answers. The classifier (the reference
+grader model, temperature 0) received the case text, the question, a reference description of what each view shows, the
+criterion, the alternatives and the answer, and chose one category: \emph{visual misreading} (the answer misidentifies,
+misdescribes or fails to recognize what the views show, and this is why the criterion is not met); \emph{clinical judgment}
+(the evidence is read adequately but the diagnosis, decision or plan is wrong); \emph{missing required element} (the answer
+does not state the element the criterion requires); \emph{non-commitment}; or \emph{judged met}. Of the 135 sampled
+criteria, 101 came from stages with views.
+
+\section{Grader agreement details}
+\label{app:agreement}
+Agreement between the reference and second grader by model was 88.5\% (Sage-Med-Preview, 30 answers), 87.8\% (Hulu-Med 235B,
+30 answers), 86.7\% (Hulu-Med 30B, 30 answers) and 79.2\% (LingSante-3.1-air-VL, 11 answers). Mean stage scores were 18.0
+and 29.3 (Hulu-Med 235B), 16.0 and 26.7 (Sage-Med-Preview), 18.7 and 31.3 (Hulu-Med 30B) and 36.4 and 45.5 (LingSante) for the
+reference and second grader respectively.
+
+\end{document}
