@@ -136,9 +136,12 @@ class Examiner:
         p = self.out / f"{tid}.json"
         if not p.exists():
             return False
-        r = json.loads(p.read_text())
+        try:
+            r = json.loads(p.read_text())
+        except ValueError:
+            raise SystemExit(f"{p}: malformed record; move it aside to re-request this turn")
         b = self.binding()
-        if r.get("prompt_sha256") != prompt_hash or any(r["binding"].get(k) != v for k, v in b.items()):
+        if r.get("prompt_sha256") != prompt_hash or any((r.get("binding") or {}).get(k) != v for k, v in b.items()):
             raise SystemExit(f"{tid}: existing record was produced under a different binding; refusing to mix runs")
         return True
 

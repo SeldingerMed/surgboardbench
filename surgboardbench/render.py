@@ -49,7 +49,10 @@ def jb(obj) -> bytes:
 def k_for(n_img: int, n_clip: int) -> int:
     if n_clip == 0:
         return 0
-    return min(MAX_K, (MAX_IMAGES - n_img) // n_clip)
+    k = min(MAX_K, (MAX_IMAGES - n_img) // n_clip)
+    if k < 1:
+        raise ValueError(f"no room for clip stills: {n_img} images + {n_clip} clips exceed the {MAX_IMAGES}-image cap")
+    return k
 
 
 def caption_image(n: int) -> str:

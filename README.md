@@ -71,7 +71,7 @@ python -m surgboardbench.run --bundle data/dev --pin dev \
 # grade and score the development run (any OpenAI-compatible grader endpoint)
 export GRADER_API_KEY=...
 python -m surgboardbench.grade grade --bundle data/dev --rubrics data/dev/rubrics --out grades-local outputs/my-model-dev
-python -m surgboardbench.grade collect --out grades-local outputs/my-model-dev
+python -m surgboardbench.grade collect --bundle data/dev --out grades-local outputs/my-model-dev
 python -m surgboardbench.score grades-local/grades
 ```
 

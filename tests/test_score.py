@@ -24,9 +24,10 @@ class TestScore(unittest.TestCase):
     def test_leaderboard_reproduces_from_published_grades(self):
         res = S.score(S.load_grades(ROOT / "results" / "grades"))
         lb = json.loads((ROOT / "results" / "leaderboard.json").read_text())
-        got = [(r["model"], r["score"], r["ci95"]) for r in res["runs"]]
-        want = [(r["slug"], r["score"], r["ci95"]) for r in lb["leaderboard"]]
+        got = [(r["model"], r["score"], r["ci95"], r["significantly_above"]) for r in res["runs"]]
+        want = [(r["slug"], r["score"], r["ci95"], r["significantly_above"]) for r in lb["leaderboard"]]
         self.assertEqual(got, want)
+        self.assertEqual(res["pairs"], lb["pairs"])
 
 
 if __name__ == "__main__":

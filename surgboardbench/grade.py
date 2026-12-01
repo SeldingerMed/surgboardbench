@@ -12,7 +12,7 @@ needs_audit. Items are written atomically and a rerun resumes from disk.
 
 Usage:
   python -m surgboardbench.grade grade   --bundle DIR --rubrics DIR --out DIR RUN_DIR...
-  python -m surgboardbench.grade collect --out DIR RUN_DIR...     (writes <out>/grades/<run>.json)
+  python -m surgboardbench.grade collect --bundle DIR --out DIR RUN_DIR...   (writes <out>/grades/<run>.json)
 The grader endpoint is any OpenAI-compatible chat API: --api-base, --grader-model and the environment variable
 named by --api-key-env (default GRADER_API_KEY). Published grades used deepseek/deepseek-v4-pro at temperature 0.
 """
@@ -115,11 +115,13 @@ class Grader:
         self.out = Path(a.out)
         self.key = os.environ.get(a.api_key_env, "")
         self.gate = threading.Lock(); self.pause_until = 0.0
+        self.stop = threading.Event()   # set on an unrecoverable grader error: queued items make no further calls
 
     def call(self, messages, max_tokens):
         body = json.dumps({"model": self.a.grader_model, "temperature": 0, "max_tokens": max_tokens, "messages": messages,
                            "response_format": {"type": "json_object"}}).encode()
         for attempt in range(8):
+            if self.stop.is_set(): raise RuntimeError("grading stopped")
             with self.gate: wait = self.pause_until - time.time()
             if wait > 0: time.sleep(wait)
             req = urllib.request.Request(self.a.api_base.rstrip("/") + "/chat/completions", data=body,
@@ -130,7 +132,9 @@ class Grader:
                 if ch.get("finish_reason") == "length": return "", d.get("usage", {})
                 return ch["message"].get("content") or "", d.get("usage", {})
             except urllib.error.HTTPError as e:
-                if e.code == 402: raise SystemExit("grader credit exhausted (402); stopping without retry")
+                if e.code == 402:
+                    self.stop.set()
+                    raise RuntimeError("grader credit exhausted (402); stopping without retry")
                 if e.code in (429, 500, 502, 503, 504):
                     ra = e.headers.get("Retry-After")
                     delay = float(ra) if ra and ra.replace(".", "").isdigit() else min(300, 15 * 2 ** attempt)
@@ -142,6 +146,7 @@ class Grader:
         raise RuntimeError("grader transport failed after retries")
 
     def item(self, blind, tid, turn, rubric, rec):
+        if self.stop.is_set(): return {"status": "stopped"}
         item = self.out / "items" / blind / f"{tid}.json"
         grader = f"{self.a.api_base}:{self.a.grader_model}"
         if item.exists():
@@ -204,21 +209,28 @@ def cmd_grade(a):
     g = Grader(a); bm = blind_map(g.out, a.runs)
     work = [(bm[Path(d).name], tid, json.loads((Path(d) / f"{tid}.json").read_text())) for d in a.runs for tid in turn_ids(m)]
     random.Random(20261127).shuffle(work)
-    done = {"graded": 0, "no_final_answer": 0, "needs_audit": 0}; t0 = time.time()
+    done = {"graded": 0, "no_final_answer": 0, "needs_audit": 0, "stopped": 0}; t0 = time.time(); err = None
     with cf.ThreadPoolExecutor(a.workers) as ex:
         futs = [ex.submit(g.item, b, tid, m["turns"][tid], rub[tid], rec) for b, tid, rec in work]
         for i, f in enumerate(cf.as_completed(futs), 1):
-            done[f.result()["status"]] += 1
+            try: done[f.result()["status"]] += 1
+            except Exception as e:  # one failed item stops the run: no further grader calls are made
+                g.stop.set(); err = err or e
             if i % 40 == 0 or i == len(futs):
                 print(f"{time.strftime('%H:%M:%S')} {i}/{len(futs)} {done} {time.time() - t0:.0f}s", flush=True)
+    if err: raise SystemExit(f"grading stopped: {err}")
 
 
 def cmd_collect(a):
     """Per-run criterion grades (the input to surgboardbench.score), written to <out>/grades/<run>.json."""
     out = Path(a.out); bm = blind_map(out, a.runs)
+    tids = turn_ids(json.loads((Path(a.bundle) / "stills-manifest.json").read_text()))
     for d in a.runs:
         b = bm[Path(d).name]; crit, nfa = {}, []
-        for p in sorted((out / "items" / b).glob("K*.json"), key=lambda p: [int(x) for x in re.findall(r"\d+", p.stem)]):
+        missing = [t for t in tids if not (out / "items" / b / f"{t}.json").exists()]
+        if missing: raise SystemExit(f"{Path(d).name}: {len(missing)} of {len(tids)} stages are not graded yet (first: {missing[0]})")
+        for tid in tids:
+            p = out / "items" / b / f"{tid}.json"
             it = json.loads(p.read_text())
             if it["status"] not in ("graded", "no_final_answer"): raise SystemExit(f"unresolved item {b} {p.stem}: {it['status']}")
             if it["status"] == "no_final_answer": nfa.append(p.stem)
@@ -238,7 +250,8 @@ def main(argv=None):
     g.add_argument("--api-base", default=DEFAULT_API); g.add_argument("--grader-model", default=DEFAULT_MODEL)
     g.add_argument("--api-key-env", default="GRADER_API_KEY"); g.add_argument("--workers", type=int, default=6)
     g.add_argument("runs", nargs="+")
-    c = sub.add_parser("collect"); c.add_argument("--out", required=True); c.add_argument("runs", nargs="+")
+    c = sub.add_parser("collect"); c.add_argument("--bundle", required=True); c.add_argument("--out", required=True)
+    c.add_argument("runs", nargs="+")
     a = ap.parse_args(argv)
     a.runs = [str(Path(p).resolve()) for p in a.runs]
     {"grade": cmd_grade, "collect": cmd_collect}[a.cmd](a)

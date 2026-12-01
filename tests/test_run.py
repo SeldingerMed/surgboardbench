@@ -64,6 +64,9 @@ class TestRun(unittest.TestCase):
             self.assertEqual(len(Mock.seen), n)
             man = json.loads((tmp / "out" / "run-manifest.json").read_text())
             self.assertEqual(man["records"], 8)
+            (tmp / "out" / "K02-4.json").write_text("{trunc")   # malformed record: clear refusal, not a KeyError
+            with self.assertRaises(SystemExit):
+                R.main(args)
             with self.assertRaises(SystemExit):        # wrong pin refused
                 R.main(args[:3] + ["0" * 64] + args[4:])
         srv.shutdown(); srv.server_close()

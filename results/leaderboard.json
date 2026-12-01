@@ -15,14 +15,14 @@
     87.67
    ],
    "significantly_above": [
-    "Gemini 4 Carbon",
-    "GPT-6.2 Sol",
-    "Hulu-Med 235B",
-    "Hulu-Med 30B",
-    "Kimi K3.1 Pro",
-    "LingSante-3.1-air-VL",
-    "Qwen4-Max",
-    "Sage-Med-Preview"
+    "gemini-4-carbon",
+    "gpt-6.2-sol",
+    "hulu-235a22",
+    "hulu-30a3",
+    "kimi-k3.1-pro",
+    "lingsante-air-vl",
+    "qwen4-max",
+    "sage-med"
    ],
    "turns_without_final_answer": 0
   },
@@ -38,12 +38,12 @@
     83.0
    ],
    "significantly_above": [
-    "GPT-6.2 Sol",
-    "Hulu-Med 235B",
-    "Hulu-Med 30B",
-    "Kimi K3.1 Pro",
-    "LingSante-3.1-air-VL",
-    "Sage-Med-Preview"
+    "gpt-6.2-sol",
+    "hulu-235a22",
+    "hulu-30a3",
+    "kimi-k3.1-pro",
+    "lingsante-air-vl",
+    "sage-med"
    ],
    "turns_without_final_answer": 2
   },
@@ -59,11 +59,11 @@
     80.67
    ],
    "significantly_above": [
-    "GPT-6.2 Sol",
-    "Hulu-Med 235B",
-    "Hulu-Med 30B",
-    "LingSante-3.1-air-VL",
-    "Sage-Med-Preview"
+    "gpt-6.2-sol",
+    "hulu-235a22",
+    "hulu-30a3",
+    "lingsante-air-vl",
+    "sage-med"
    ],
    "turns_without_final_answer": 0
   },
@@ -79,11 +79,11 @@
     78.08
    ],
    "significantly_above": [
-    "GPT-6.2 Sol",
-    "Hulu-Med 235B",
-    "Hulu-Med 30B",
-    "LingSante-3.1-air-VL",
-    "Sage-Med-Preview"
+    "gpt-6.2-sol",
+    "hulu-235a22",
+    "hulu-30a3",
+    "lingsante-air-vl",
+    "sage-med"
    ],
    "turns_without_final_answer": 1
   },
@@ -99,10 +99,10 @@
     71.42
    ],
    "significantly_above": [
-    "Hulu-Med 235B",
-    "Hulu-Med 30B",
-    "LingSante-3.1-air-VL",
-    "Sage-Med-Preview"
+    "hulu-235a22",
+    "hulu-30a3",
+    "lingsante-air-vl",
+    "sage-med"
    ],
    "turns_without_final_answer": 0
   },
@@ -118,9 +118,9 @@
     51.25
    ],
    "significantly_above": [
-    "Hulu-Med 235B",
-    "Hulu-Med 30B",
-    "Sage-Med-Preview"
+    "hulu-235a22",
+    "hulu-30a3",
+    "sage-med"
    ],
    "turns_without_final_answer": 17
   },
