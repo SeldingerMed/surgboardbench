@@ -76,10 +76,14 @@ def probe(path: Path) -> dict:
                           "-of", "json", str(path)], capture_output=True, text=True, check=True, timeout=300,
                          stdin=subprocess.DEVNULL).stdout
     d = json.loads(out)
+    if not d.get("streams"):
+        raise ValueError(f"{path.name}: no video stream")
     st = d["streams"][0]
     w, h = int(st["width"]), int(st["height"])
     start = float(st.get("start_time") or 0.0)
-    times = [float(f["best_effort_timestamp_time"]) - start for f in d["frames"]]
+    if any("best_effort_timestamp_time" not in f for f in d.get("frames", [])):
+        raise ValueError(f"{path.name}: frames without timestamps")
+    times = [float(f["best_effort_timestamp_time"]) - start for f in d.get("frames", [])]
     dur = float(st["duration"]) if st.get("duration") not in (None, "N/A") else None
     if dur is None or dur <= 0:
         raise ValueError("clip without a positive stream duration")
@@ -210,12 +214,13 @@ def main(argv=None) -> int:
     import argparse
     ap = argparse.ArgumentParser(description="Render K stills from one clip")
     ap.add_argument("clip"); ap.add_argument("--k", type=int, default=MAX_K); ap.add_argument("--out", required=True)
+    ap.add_argument("--view", type=int, default=1, help="view number used in the still captions")
     a = ap.parse_args(argv)
     (Path(a.out) / "blobs").mkdir(parents=True, exist_ok=True)
     sel, shas, info = render_clip(Path(a.clip), a.k, Path(a.out))
     for s, sha in zip(sel, shas):
         s["sha256"] = sha
-        s["caption"] = caption_still(1, s["i"] + 1, a.k, s["t_s"], info["duration_s"])
+        s["caption"] = caption_still(a.view, s["i"] + 1, a.k, s["t_s"], info["duration_s"])
     print(json.dumps({"clip": info, "stills": sel}, indent=1))
     return 0
 

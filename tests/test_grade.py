@@ -112,6 +112,9 @@ class TestGradeRun(unittest.TestCase):
             g.item("M00000001", "K01-1", turn, rub2, dict(rec, answer="Something else."))
             self.assertEqual(len(replies), 3)                       # rubric changed: regraded
             self.assertTrue(any((tmp / "g" / "items-superseded").rglob("*.json")))
+            g.a.grader_model = "other"
+            g.item("M00000001", "K01-1", turn, rub2, dict(rec, answer="Something else."))
+            self.assertEqual(len(replies), 4)                       # different grader: regraded
 
     def test_duplicate_run_names_refused(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -119,6 +122,37 @@ class TestGradeRun(unittest.TestCase):
             other = tmp / "x" / run.name; other.mkdir(parents=True)
             with self.assertRaises(SystemExit):
                 G.main(["collect", "--bundle", str(tmp / "bundle"), "--out", str(tmp / "g"), str(run), str(other)])
+
+    def test_prompt_mismatch_in_a_worker_stops_the_run(self):
+        # every stage but the first in grading order would call the grader; the first carries a grade made
+        # with another grader prompt. The SystemExit it raises must stop the run, not just that one item.
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp); run = tiny_split(tmp)
+            blind = G.blind_map(tmp / "g", [str(run)])[run.name]
+            work = [(blind, f"K01-{t}") for t in (1, 2, 3, 4)]
+            G.random.Random(20261127).shuffle(work)
+            first = work[0][1]
+            (tmp / "g" / "items" / blind).mkdir(parents=True)
+            (tmp / "g" / "items" / blind / f"{first}.json").write_text(json.dumps({"system_sha256": "old"}))
+            calls, hold = [], threading.Event()
+            orig_item, orig_call = G.Grader.item, G.Grader.call
+
+            def item(self, *a, **k):
+                if a[1] != first: hold.wait(2)          # let the first stage fail before the others start
+                return orig_item(self, *a, **k)
+
+            def call(self, msgs, budget):
+                calls.append(1)
+                return json.dumps({"criteria": []}), {}
+            os.environ["T_GRADER_KEY"] = "x"
+            G.Grader.item, G.Grader.call = item, call
+            try:
+                with self.assertRaises(SystemExit):
+                    G.main(["grade", "--bundle", str(tmp / "bundle"), "--rubrics", str(tmp / "rubrics"), "--out", str(tmp / "g"),
+                            "--api-base", "http://127.0.0.1:9/v1", "--api-key-env", "T_GRADER_KEY", "--workers", "2", str(run)])
+            finally:
+                G.Grader.item, G.Grader.call = orig_item, orig_call
+            self.assertEqual(calls, [])
 
     def test_collect_refuses_incomplete_run(self):
         with tempfile.TemporaryDirectory() as tmp:

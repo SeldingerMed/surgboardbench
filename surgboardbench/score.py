@@ -42,6 +42,7 @@ def _pct(xs, q):
 
 def score(runs: dict) -> dict:
     """runs: {model: {criterion_id: bool}} -> scores, intervals, pairwise comparisons and ranking groups."""
+    if not runs: raise ValueError("no graded runs to score")
     cs = {m: case_scores(c) for m, c in runs.items()}
     cases = sorted(next(iter(cs.values())), key=lambda c: int(c[1:]))
     if any(sorted(v, key=lambda c: int(c[1:])) != cases for v in cs.values()): raise ValueError("runs cover different cases")

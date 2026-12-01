@@ -21,6 +21,10 @@ class TestScore(unittest.TestCase):
         with self.assertRaises(ValueError):
             S.case_scores(crit)
 
+    def test_no_runs_is_a_clear_error(self):
+        with self.assertRaises(ValueError):
+            S.score({})
+
     def test_malformed_id_rejected(self):
         with self.assertRaises(ValueError):
             S.case_scores({"bogus": True})

@@ -153,11 +153,11 @@ class Grader:
         if item.exists():
             d = json.loads(item.read_text())
             if d.get("system_sha256") != hs(SYSTEM.encode()): raise SystemExit(f"{item} used a different grader prompt")
-            same = (d.get("status") in ("graded", "no_final_answer")
+            same = (d.get("status") in ("graded", "no_final_answer") and d.get("grader") == grader
                     and d.get("answer_sha256") == (hs(ans.encode()) if ans is not None else None)
                     and (ans is None or d.get("prompt_sha256") == hs(user_prompt(turn, rubric, ans)[0].encode())))
             if same: return d
-            # the answer or the rubric changed since this grade: keep the old grade aside and grade again
+            # the answer, the rubric or the grader changed since this grade: keep the old grade aside and grade again
             old = self.out / "items-superseded" / blind / f"{tid}.{(d.get('answer_sha256') or 'none')[:12]}.json"
             old.parent.mkdir(parents=True, exist_ok=True); os.replace(item, old)
         base = {"schema": GRADER_VERSION, "blind_id": blind, "case": turn["case"], "turn": turn["turn"],
@@ -226,7 +226,7 @@ def cmd_grade(a):
         futs = [ex.submit(g.item, b, tid, m["turns"][tid], rub[tid], rec) for b, tid, rec in work]
         for i, f in enumerate(cf.as_completed(futs), 1):
             try: done[f.result()["status"]] += 1
-            except Exception as e:  # one failed item stops the run: no further grader calls are made
+            except BaseException as e:  # one failed item (incl. SystemExit) stops the run: no further grader calls
                 g.stop.set(); err = err or e
             if i % 40 == 0 or i == len(futs):
                 print(f"{time.strftime('%H:%M:%S')} {i}/{len(futs)} {done} {time.time() - t0:.0f}s", flush=True)
