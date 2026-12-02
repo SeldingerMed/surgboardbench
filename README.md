@@ -9,7 +9,6 @@ pathology and operative video), including 95 video clips presented as 700 timest
 against 720 weighted rubric criteria by a blinded grader, and every credited criterion must be backed by a verified
 quotation from the answer.
 
-- Paper: [`paper/surgboardbench.pdf`](paper/surgboardbench.pdf)
 - Development set, model outputs and grades: [huggingface.co/datasets/seldingermed/surgboardbench](https://huggingface.co/datasets/seldingermed/surgboardbench)
 - Test set (access on request): [huggingface.co/datasets/seldingermed/surgboardbench-test](https://huggingface.co/datasets/seldingermed/surgboardbench-test)
 
@@ -51,7 +50,6 @@ receive byte-identical inputs, pinned by the SHA-256 of the stills manifest.
 | `surgboardbench/render.py` | Clip-to-stills renderer |
 | `protocol/` | Scoring protocol and output-token policy |
 | `results/` | Leaderboard and per-criterion grades for the nine published models |
-| `paper/` | LaTeX source, figures and PDF of the paper |
 
 The runner, grader and scorer use the Python standard library only. The renderer needs `ffmpeg`, `numpy` and `Pillow`.
 
