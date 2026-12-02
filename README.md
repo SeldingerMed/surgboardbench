@@ -4,8 +4,8 @@
 
 SurgBoardBench follows 60 surgical patients, across 12 specialties, through four linked stages: diagnosis, operative
 decision, intraoperative recognition and postoperative management. Each case is adapted from a published, consented,
-open-access case report. The 240 stages carry 276 clinical views (CT, MRI, angiography, endoscopy, ultrasound,
-radiographs, ophthalmic imaging and operative video), including 95 video clips presented as 700 timestamped stills. Answers are scored
+open-access case report. The 240 stages carry 276 clinical views (operative video and images, CT, MRI, endoscopy,
+angiography and fluoroscopy, radiographs, ophthalmic imaging, clinical photographs and ultrasound), including 95 video clips presented as 700 timestamped stills. Answers are scored
 against 720 weighted rubric criteria by a blinded grader, and every credited criterion must be backed by a verified
 quotation from the answer.
 
