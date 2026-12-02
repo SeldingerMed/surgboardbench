@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use SurgBoardBench, please cite the paper."
+message: "If you use SurgBoardBench, please cite it as below."
 title: "SurgBoardBench: A Multimodal Benchmark of Surgical Knowledge Work Across the Course of the Surgical Patient"
 authors:
   - family-names: Son
