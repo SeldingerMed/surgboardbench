@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "concepts": [
+    {
+      "name": "case",
+      "definition": "One surgical patient followed through four linked stages. The case is the unit of analysis: a model's score is the mean of its case scores."
+    },
+    {
+      "name": "stage",
+      "definition": "One of the four linked steps of a case: diagnosis, operative decision, intraoperative recognition, postoperative management. The code calls it a turn."
+    },
+    {
+      "name": "criterion",
+      "definition": "One weighted rubric point of a stage, marked met or not met. Each stage has three, weighted 2, 2 and 1."
+    },
+    {
+      "name": "rubric",
+      "definition": "The three criteria of one stage with what earns credit for each. Test rubrics are held back and never published."
+    },
+    {
+      "name": "grader",
+      "definition": "The blinded model that marks each answer against its rubric. Every criterion it marks met must carry a quotation found word for word in the answer."
+    },
+    {
+      "name": "run",
+      "definition": "One model's answers to every stage of a split, kept as one record per stage in a folder whose name becomes the model's name."
+    },
+    {
+      "name": "bundle",
+      "definition": "The released stills manifest and image files a run is asked from, identified by the SHA-256 of the manifest."
+    },
+    {
+      "name": "leaderboard",
+      "definition": "The published scores, 95 percent intervals and pairwise verdicts in results/leaderboard.json, reproducible from the published grades."
+    }
+  ]
+}

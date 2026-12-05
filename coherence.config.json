@@ -1,0 +1,17 @@
+{
+  "name": "surgboardbench",
+  "language": "python",
+  "ignore": [
+    "node_modules",
+    "package.json",
+    "package-lock.json",
+    "results"
+  ],
+  "test": "if [ -x .venv/bin/python ]; then PY=.venv/bin/python; else PY=python; fi; $PY -m unittest discover -s tests -k {filter}",
+  "lexiconSources": {
+    "paths": [
+      "README.md"
+    ]
+  },
+  "telemetry": false
+}
