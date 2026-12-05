@@ -4,3 +4,5 @@ __pycache__/
 .DS_Store
 outputs/
 grades-local/
+node_modules/
+.venv/
