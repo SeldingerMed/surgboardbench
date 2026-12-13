@@ -21,14 +21,16 @@ excludes zero.
 | Rank | Model | Type | Score | 95% CI |
 |---|---|---|---|---|
 | 1 | Claude Opus 5.5 | General | **84.8** | 81.6–87.7 |
-| 2–3 | Qwen4-Max | General | 79.5 | 75.8–83.0 |
-| 2–4 | Gemini 4 Carbon | General | 77.4 | 74.1–80.7 |
-| 3–4 | Kimi K3.1 Pro | General | 75.2 | 72.2–78.1 |
-| 5 | GPT-6.2 Sol | General | 67.4 | 63.3–71.4 |
-| 6 | LingSante-3.1-air-VL | Medical | 46.9 | 42.7–51.3 |
-| 7–9 | Hulu-Med 235B | Medical | 18.8 | 15.9–21.8 |
-| 7–9 | Sage-Med-Preview | Medical | 18.5 | 15.1–22.3 |
-| 7–9 | Hulu-Med 30B | Medical | 16.2 | 13.0–19.4 |
+| 2–4 | Qwen4-Max | General | 79.5 | 75.8–83.0 |
+| 2–5 | Gemini 4 Carbon | General | 77.4 | 74.1–80.7 |
+| 2–5 | GPT-6.3 Astra | General | 76.8 | 73.0–80.3 |
+| 3–5 | Kimi K3.1 Pro | General | 75.2 | 72.2–78.1 |
+| 6 | GPT-6.2 Sol | General | 67.4 | 63.3–71.4 |
+| 7 | LingSante-3.1-air-VL | Medical | 46.9 | 42.7–51.3 |
+| 8–10 | MedGemma 2 26B | Medical | 19.3 | 16.1–22.4 |
+| 8–11 | Hulu-Med 235B | Medical | 18.8 | 15.9–21.8 |
+| 8–11 | Sage-Med-Preview | Medical | 18.5 | 15.1–22.3 |
+| 9–11 | Hulu-Med 30B | Medical | 16.2 | 13.0–19.4 |
 
 Every number reproduces from the published grades: `python -m surgboardbench.score results/grades`.
 Full results, including all pairwise comparisons, are in [`results/leaderboard.json`](results/leaderboard.json).
@@ -49,7 +51,7 @@ receive byte-identical inputs, pinned by the SHA-256 of the stills manifest.
 | `surgboardbench/score.py` | Scoring, bootstrap intervals and pairwise comparisons |
 | `surgboardbench/render.py` | Clip-to-stills renderer |
 | `protocol/` | Scoring protocol and output-token policy |
-| `results/` | Leaderboard and per-criterion grades for the nine published models |
+| `results/` | Leaderboard and per-criterion grades for the eleven published models |
 
 The runner, grader and scorer use the Python standard library only. The renderer needs `ffmpeg`, `numpy` and `Pillow`.
 
