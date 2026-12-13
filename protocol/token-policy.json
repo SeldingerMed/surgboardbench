@@ -86,7 +86,7 @@
    }
   },
   "gpt-6.3-astra": {
-   "class": "reasoning",
+   "class": "reasoning (reasoning tokens reported by provider on 189 of 240 stages)",
    "provider": "OpenRouter openai/gpt-6.3-astra, default routing",
    "provider_max_completion_tokens": 128000,
    "max_tokens": 128000,
@@ -96,15 +96,18 @@
     },
     "temperature": 0
    },
-   "note": "OpenRouter catalog 2026-12-13 lists reasoning but does not list temperature as supported. Zero requested; application by provider unconfirmed."
+   "note": "Temperature zero requested. OpenRouter did not list temperature support; provider application was not verified."
   },
   "medgemma-2-26b": {
    "class": "reasoning (thinking enabled through the chat template, enable_thinking=true; vLLM gemma4 reasoning parser)",
    "provider": "self-hosted vLLM 0.32.0, google/medgemma-2-26B-A4B-it@7b3cfd24a9016d61812993108993b225c840f38e",
-   "max_tokens": null,
-   "output_cap": 131072,
-   "note": "no max_tokens sent; the cap is the served context window (--max-model-len 131072; the model supports 262,144), matching the 131,072 used for Qwen4-Max",
-   "decided": "2026-12-05"
+   "note": "No max_tokens parameter was sent. vLLM served a 131,072-token context, not the model's full 262,144-token window. Each completion could use the served context minus that stage's prompt tokens. This is not a fixed completion cap like Qwen4-Max's 131,072. All ten MedGemma cutoffs reached the served context limit and scored zero. Scores compare these serving settings, not equal output budgets.",
+   "decided": "2026-12-05",
+   "served_context_tokens": 131072,
+   "effective_completion_budget_tokens_range": [
+    112497,
+    130860
+   ]
   }
  }
 }
