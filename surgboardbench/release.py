@@ -35,7 +35,9 @@ def prepare(args):
             "unexpected results inventory")
     data = pinned(args.results / "leaderboard.json", plan["leaderboard"])
     board = document(data)
-    require(digest(board["scoring"].encode()) == SCORING_TEXT, "wrong protocol")
+    require(board.keys() == {"benchmark", "grader", "scoring", "leaderboard", "pairs"}
+            and isinstance(board["scoring"], str)
+            and digest(board["scoring"].encode()) == SCORING_TEXT, "wrong protocol")
     old = grades(args.results / "grades", plan["grades"])
     labels, pins = roster(board["leaderboard"], plan["additions"])
     require(old and old.keys() == labels.keys() - pins.keys(), "invalid cohort")
@@ -102,7 +104,7 @@ def main():
     args = parser.parse_args()
     try:
         stage(args)
-    except (OSError, ValueError, TypeError, KeyError, AttributeError, RuntimeError):
+    except (OSError, ValueError, RecursionError):
         parser.error("staging refused: check approved inputs, pins and fresh output root")
 
 

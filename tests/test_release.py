@@ -234,3 +234,28 @@ class ReleaseTest(unittest.TestCase):
         self.refused()
         self.plan["grades"][row["slug"]] = digest(path)
         self.refused()
+    def test_parser_rejects_overflow_before_projection(self):
+        from surgboardbench.projections import document
+        for value in (b"1e999", b"-1e999", b"NaN", b"Infinity"):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "JSON number"):
+                document(b'{"nested": [' + value + b'] }')
+
+    def test_batch_rejects_bad_digest_before_reading_results(self):
+        from argparse import Namespace
+        from surgboardbench.projections import batch
+        self.entrant()
+        for obj, key in [(self.plan, "leaderboard"), (self.plan["grades"], next(iter(self.plan["grades"]))),
+                         (self.plan["additions"][0], "sha256")]:
+            original = obj[key]
+            for invalid in (None, "A" * 64, "0" * 63, "0" * 64 + "\n"):
+                obj[key] = invalid
+                self.batch.write_text(json.dumps(self.plan))
+                with self.subTest(key=key, invalid=invalid), self.assertRaisesRegex(ValueError, "SHA-256"):
+                    batch(Namespace(batch=self.batch, sha256=digest(self.batch), github=GITHUB, hf=HF))
+            obj[key] = original
+
+    def test_malformed_roster_is_an_input_error(self):
+        for bad in ({}, {"scoring": None}, dict(self.base, leaderboard=[{}])):
+            self.board.write_text(json.dumps(bad))
+            self.plan["leaderboard"] = digest(self.board)
+            self.refused()

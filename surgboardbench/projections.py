@@ -1,6 +1,7 @@
 """Read the closed, public Test60 grade and batch formats. No private run inputs."""
 import hashlib
 import json
+import math
 import re
 from pathlib import Path
 
@@ -38,15 +39,26 @@ def _reject_number(_):
     raise ValueError("invalid JSON number")
 
 
+def _finite(token):
+    value = float(token)
+    require(math.isfinite(value), "invalid JSON number")
+    return value
+
+
 def document(raw):
-    obj = json.loads(raw.decode(), object_pairs_hook=_unique, parse_constant=_reject_number)
+    obj = json.loads(raw.decode(), object_pairs_hook=_unique, parse_float=_finite,
+                     parse_constant=_reject_number)
     require(type(obj) is dict, "expected object")
     return obj
 
 
 def plain(path):
     path = Path.cwd() / path
-    require(path.resolve(strict=True) == path, "noncanonical or linked path")
+    try:
+        resolved = path.resolve(strict=True)
+    except RuntimeError as exc:  # pathlib symlink loops before Python 3.13
+        raise ValueError("linked path") from exc
+    require(resolved == path, "noncanonical or linked path")
     return path
 
 
@@ -88,7 +100,12 @@ def grades(directory: Path, pins: dict[str, str]):
     return {s: grade(pinned(directory / (s + ".json"), h), s) for s, h in pins.items()}
 
 
+def _check_hash(value):
+    require(isinstance(value, str) and re.fullmatch("[0-9a-f]{64}", value), "invalid SHA-256")
+
+
 def batch(args):
+    _check_hash(args.sha256)
     obj = document(pinned(args.batch, args.sha256))
     require(obj.keys() == {"github", "hf", "leaderboard", "grades", "additions"},
             "unexpected batch fields")
@@ -97,6 +114,14 @@ def batch(args):
         require(re.fullmatch("[a-f0-9]{40}", parent) and obj[name] == parent,
                 "wrong parent revision")
     require(type(obj["additions"]) is list and len(obj["additions"]) <= 3, "invalid batch size")
+    _check_hash(obj["leaderboard"])
+    require(type(obj["grades"]) is dict, "invalid grade pins")
+    for name, pin in obj["grades"].items():
+        slug(name)
+        _check_hash(pin)
+    for row in obj["additions"]:
+        require(type(row) is dict and row.keys() == LABELS | {"sha256"}, "invalid entrant fields")
+        _check_hash(row["sha256"])
     return obj
 
 
@@ -105,7 +130,7 @@ def roster(rows: list[dict], additions: list[dict]):
     require(type(rows) is list, "invalid published roster")
     for group, fresh in ((rows, False), (additions, True)):
         for row in group:
-            require(type(row) is dict and (not fresh or row.keys() == LABELS | {"sha256"}),
+            require(type(row) is dict and LABELS <= row.keys(),
                     "invalid entrant fields")
             s = slug(row["slug"])
             for field in ("developer", "model"):
