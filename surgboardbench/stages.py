@@ -10,7 +10,7 @@ from . import score
 NAMES = ("diagnosis", "operative decision", "intraoperative recognition", "postoperative management")
 CASES = tuple(f"K{i}" for i in range(16, 76))
 MAX_POINTS = sum(score.WEIGHTS)
-FIELDS = {"schema", "run", "grader_version", "grader", "criteria", "no_final_answer_turns"}
+FIELDS = {"schema", "run", "grader_version", "criteria", "no_final_answer_turns"}
 TURNS = {f"{c}-{s}" for c in CASES for s in score.TURNS}
 
 
@@ -22,10 +22,9 @@ def _draws():
     return tuple(tuple(rng.randrange(n) for _ in CASES) for _ in range(score.REPLICATES))
 
 
-def _interval(points):
-    totals = [sum(points[i] for i in draw) for draw in _draws()]
+def _interval(totals):
     a = (1 - score.LEVEL) / 2
-    return [round(100 * score._pct(totals, q) / (len(points) * MAX_POINTS), 2) for q in (a, 1 - a)]
+    return [round(100 * score._pct(totals, q) / (len(CASES) * MAX_POINTS), 2) for q in (a, 1 - a)]
 
 
 def profile(criteria):
@@ -38,21 +37,24 @@ def profile(criteria):
     n = len(CASES)
     overall = sum(case_scores.values()) / n
     possible = n * MAX_POINTS
-    previous = None
+    previous = previous_totals = None
     rows = []
     for stage, name in zip(score.TURNS, NAMES):
         points = [sum(w for j, w in enumerate(score.WEIGHTS, 1) if criteria[f"{c}.{stage}.{j}"])
                   for c in CASES]
+        totals = [sum(points[i] for i in draw) for draw in _draws()]
         change = None
-        if previous is not None:
+        if previous is not None and previous_totals is not None:
             delta = [p - q for p, q in zip(points, previous)]
-            change = {"difference": round(100 * sum(delta) / possible, 2), "ci95": _interval(delta),
+            # Subtract matched draws, not marginal interval endpoints.
+            paired = [p - q for p, q in zip(totals, previous_totals)]
+            change = {"difference": round(100 * sum(delta) / possible, 2), "ci95": _interval(paired),
                       "lower": sum(d < 0 for d in delta), "equal": delta.count(0),
                       "higher": sum(d > 0 for d in delta)}
-        previous = points
+        previous, previous_totals = points, totals
         rows.append({"stage": stage, "name": name, "cases": n, "criteria": n * len(score.WEIGHTS),
                      "points": sum(points), "possible": possible, "score": round(100 * sum(points) / possible, 2),
-                     "ci95": _interval(points), "vs_previous": change})
+                     "ci95": _interval(totals), "vs_previous": change})
     lowest = min(r["points"] for r in rows)
     return {"overall": round(overall, 2),
             "lowest_stages": [r["stage"] for r in rows if r["points"] == lowest],
@@ -77,10 +79,11 @@ def report(directory):
         if not path.is_file() or path.is_symlink():
             raise ValueError("expected regular grade files")
         data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique)
-        if (not isinstance(data, dict) or set(data) != FIELDS
+        # collect writes five fields; the public projection adds a grader label.
+        if (not isinstance(data, dict) or set(data) - {"grader"} != FIELDS
                 or data.get("schema") != "surgboardbench-grades/1"
                 or data.get("grader_version") != "test60-grader/2"
-                or data.get("grader") != "deepseek/deepseek-v4-pro, temperature 0"
+                or ("grader" in data and (not isinstance(data["grader"], str) or not data["grader"].strip()))
                 or not isinstance(data.get("criteria"), dict)):
             raise ValueError("expected a public Test60 grade record")
         name = data.get("run")

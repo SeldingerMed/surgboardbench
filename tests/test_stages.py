@@ -67,8 +67,7 @@ class TestStages(unittest.TestCase):
     def test_reject_bad_inputs_without_partial_output(self):
         grades = marks([4, 4, 4, 4])
         valid = {"schema": "surgboardbench-grades/1", "grader_version": "test60-grader/2",
-                 "run": "control", "criteria": grades, "no_final_answer_turns": [],
-                 "grader": "deepseek/deepseek-v4-pro, temperature 0"}
+                 "run": "control", "criteria": grades, "no_final_answer_turns": []}
         data = json.dumps(valid)
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
@@ -76,6 +75,8 @@ class TestStages(unittest.TestCase):
                 stages.report(folder)
             first = folder / "control.json"
             first.write_text(data)
+            self.assertEqual(stages.report(folder)["runs"]["control"]["overall"], 80)
+            first.write_text(json.dumps(dict(valid, grader="synthetic grader")))
             self.assertEqual(stages.report(folder)["runs"]["control"]["overall"], 80)
             second = folder / "second.json"
             second.write_text(data)
@@ -88,7 +89,8 @@ class TestStages(unittest.TestCase):
             self.assertIn("duplicate", result.stderr)
             self.assertEqual(result.stdout, "")
             second.unlink()
-            bad_inputs = (data.replace('"K16.1.1":', '"K16.1.1": false, "K16.1.1":'),
+            bad_inputs = (json.dumps(dict(valid, grader=None)), json.dumps(dict(valid, grader=" ")),
+                          data.replace('"K16.1.1":', '"K16.1.1": false, "K16.1.1":'),
                         data.replace('"K16.1.1": true, ', ''), data.replace('K16.', 'K76.'),
                         data.replace('K16.1.1', 'invalid'), data.replace('true', '1'),
                         data.replace('[]', '["K16-1"]'), data.replace('[]', '[NaN]'),
