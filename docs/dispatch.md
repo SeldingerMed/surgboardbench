@@ -78,8 +78,9 @@ A timeout, ambiguous HTTP response or interrupted write is a stop. Pending
 attempts still count against both limits. The same contestant and message list
 cannot be replayed while pending, even by switching from smoke to exam or
 changing the grader cap. After a completed smoke the exam needs its own
-reservation. A confirmed grader `length` cutoff permits the grader's 32000-token
-retry, up to three attempts total for those messages. Each retry and each
+reservation. Only a confirmed `length` cutoff on the grader's 16000-token
+attempt permits a 32000-token retry. A second cutoff permits one final
+32000-token attempt for those messages. Each retry and each
 corrected prompt is charged separately. Other repeats are refused, even if two
 items have identical messages. A credit stop or access refusal preserves HTTP
 402/403 and blocks a repeat of that grading request for the window, even if

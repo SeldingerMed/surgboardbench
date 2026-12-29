@@ -84,10 +84,11 @@ def _validate(request, timeout, grading):
     _require(headers.keys() <= {"content-type", "authorization"}
              and headers.get("content-type") == "application/json", "unexpected headers")
     body = json.loads(request.data.decode("utf-8"), object_pairs_hook=_unique)
+    _require(type(body) is dict, "invalid request body")
     keys = {"model", "messages", "temperature", "max_tokens"}
     if grading:
         keys.add("response_format")
-        _require(body["response_format"] == {"type": "json_object"}, "invalid grader format")
+        _require(body.get("response_format") == {"type": "json_object"}, "invalid grader format")
     elif "reasoning" in body:
         keys.add("reasoning")
         flag = body["reasoning"]
@@ -100,23 +101,32 @@ def _validate(request, timeout, grading):
     _require(type(messages) is list and messages, "missing messages")
     images = False
     for msg in messages:
-        _require(set(msg) == {"role", "content"} and msg["role"] in ("user", "system", "assistant"),
-                 "invalid message")
+        _require(type(msg) is dict and set(msg) == {"role", "content"}
+                 and msg["role"] in ("user", "system", "assistant"), "invalid message")
         content = msg["content"]
         if type(content) is str:
             _require(content.strip(), "empty content")
             continue
-        _require(not grading and type(content) is list and content, "invalid content")
+        if grading or type(content) is not list or not content:
+            raise Refused("invalid content")
         for part in content:
+            _require(type(part) is dict and part.get("type") in ("text", "image_url"),
+                     "invalid message part")
             if part["type"] == "text":
-                _require(set(part) == {"type", "text"} and type(part["text"]) is str, "invalid text")
-            else:
-                _require(part["type"] == "image_url" and set(part) == {"type", "image_url"}
-                         and set(part["image_url"]) == {"url"}, "unsupported input")
-                url = part["image_url"]["url"]
-                _require(url.startswith("data:image/png;base64,")
-                         and base64.b64decode(url.split(",", 1)[1], validate=True), "invalid image")
-                images = True
+                _require(set(part) == {"type", "text"} and type(part["text"]) is str
+                         and part["text"].strip(), "invalid message text")
+                continue
+            image = part.get("image_url")
+            _require(set(part) == {"type", "image_url"} and type(image) is dict
+                     and set(image) == {"url"} and type(image["url"]) is str, "invalid message image")
+            url = image["url"]
+            _require(url.startswith("data:image/png;base64,"), "invalid image URL")
+            try:
+                data = base64.b64decode(url.split(",", 1)[1], validate=True)
+            except ValueError as exc:
+                raise Refused("invalid image encoding") from exc
+            _require(data.startswith(b"\x89PNG\r\n\x1a\n"), "invalid image signature")
+            images = True
     return body, images
 
 
@@ -216,8 +226,9 @@ class Ledger:
                 last = prior[-1]
                 _require(not last["pending"], "pending request; reconcile before proceeding")
                 after_smoke = last["phase"] == "smoke" and attempt["phase"] == "exam"
-                retry = (attempt["phase"] == "grade" and last["cutoff"]
-                         and attempt["cap"] == 32000 and len(prior) < 3)
+                retry = (attempt["phase"] == "grade" and attempt["cap"] == 32000
+                         and [r["cap"] for r in prior] in ([16000], [16000, 32000])
+                         and all(r["phase"] == "grade" and r["cutoff"] for r in prior))
                 _require(after_smoke or retry, "duplicate request")
             rows.append(attempt)
             _require(sum(r["units"] for r in rows) <= self.window.budget, "budget exhausted")
@@ -306,11 +317,20 @@ def _post(url, raw, headers, timeout, window, stopped):
                 # Keep credit stops and deterministic refusals visible to the runner.
                 return urllib.error.HTTPError(url, response.status, "refused", {}, io.BytesIO(data))
             _require(response.status == 200, "HTTP %d; reservation retained" % response.status)
-            choice = json.loads(data, object_pairs_hook=_unique)["choices"][0]
-            _require(choice["finish_reason"] in ("stop", "length", "content_filter")
-                     and isinstance(choice["message"], dict), "ambiguous response")
+            result = json.loads(data, object_pairs_hook=_unique)
+            choices = result.get("choices") if type(result) is dict else None
+            if type(choices) is not list or len(choices) != 1 or type(choices[0]) is not dict:
+                raise Refused("ambiguous response")
+            reason, message = choices[0].get("finish_reason"), choices[0].get("message")
+            _require(reason in ("stop", "length", "content_filter") and type(message) is dict,
+                     "ambiguous response")
+            content = message.get("content")
+            if reason == "length":
+                _require(content is None or type(content) is str, "invalid cutoff")
+            else:
+                _require(type(content) is str and content.strip(), "incomplete response")
             reply = _Reply(data)
-            reply.cutoff = choice["finish_reason"] == "length"
+            reply.cutoff = reason == "length"
             return reply
     finally:
         conn.close()

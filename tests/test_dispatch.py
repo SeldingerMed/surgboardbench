@@ -1,4 +1,5 @@
 """Synthetic HTTP requests only. No keys, provider endpoints or benchmark inputs."""
+import base64
 import hashlib
 import io
 import json
@@ -16,7 +17,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from surgboardbench import grade, run
-from test_run import bundle
+from test_run import PNG, bundle
 from test_grade import TURN, RUBRIC, IDS
 
 
@@ -194,7 +195,8 @@ class Dispatch(unittest.TestCase):
     def test_bad_quotes_and_protocol_never_send(self):
         ledger = self.d.create(self.path, self.window)
         standard = quote(None, None, None, None)
-        image = [dict(type="image_url", image_url=dict(url="data:image/png;base64,YQ=="))]
+        png = "data:image/png;base64," + base64.b64encode(PNG).decode()
+        image = [dict(type="image_url", image_url=dict(url=png))]
         with patch.object(self.d, "_post") as post:
             for field in standard:
                 for invalid in [-1, True, None, 0.1, "1"]:
@@ -397,3 +399,39 @@ case.transport(ledger)(case.request(), timeout=1)
             with self.assertRaisesRegex(self.d.Refused, "duplicate"):
                 self.transport(ledger, "grade")(req, timeout=1)
             connect.return_value.request.assert_called_once()
+
+    def test_explicit_malformed_part_and_png_rejections(self):
+        ledger = self.d.create(self.path, self.window)
+        with patch.object(self.d, "_post") as post:
+            for part in [None, {}, [], {"type": "text"}, {"type": "image_url", "image_url": None}]:
+                with self.subTest(part=part), self.assertRaisesRegex(self.d.Refused, "invalid message"):
+                    self.transport(ledger)(self.request(text=[part]), timeout=1)
+            for payload in ["YQ==", "", "iVBORw0KGgo= "]:
+                part = dict(type="image_url", image_url=dict(url="data:image/png;base64," + payload))
+                with self.subTest(payload=payload), self.assertRaisesRegex(self.d.Refused, "invalid image"):
+                    self.transport(ledger)(self.request(text=[part]), timeout=1)
+            post.assert_not_called()
+        self.assertEqual(ledger.snapshot()["attempts"], [])
+
+    def test_high_cap_first_grade_is_not_a_retry_chain(self):
+        ledger = self.d.create(self.path, self.window)
+        req = self.request("judge", max_tokens=32000, response_format={"type": "json_object"})
+        with patch("http.client.HTTPSConnection") as connect:
+            http = connect.return_value
+            http.getresponse.side_effect = [reply("", "length"), reply()]
+            self.transport(ledger, "grade")(req, timeout=1)
+            with self.assertRaisesRegex(self.d.Refused, "duplicate"):
+                self.transport(ledger, "grade")(req, timeout=1)
+            http.request.assert_called_once()
+
+    def test_incomplete_stop_remains_pending(self):
+        for i, message in enumerate([{}, {"content": None}, {"content": "  "}, {"content": []}]):
+            ledger = self.d.create(self.root / str(i), self.window)
+            choice = dict(finish_reason="stop", message=message)
+            with patch("http.client.HTTPSConnection") as connect:
+                http = connect.return_value
+                http.getresponse.return_value = Stream(json.dumps(dict(choices=[choice])).encode())
+                with self.assertRaises(self.d.Refused):
+                    self.transport(ledger)(self.request(), timeout=1)
+                http.request.assert_called_once()
+            self.assertTrue(ledger.snapshot()["attempts"][0]["pending"])
