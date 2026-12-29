@@ -35,6 +35,27 @@ excludes zero.
 Every number reproduces from the published grades: `python -m surgboardbench.score results/grades`.
 Full results, including all pairwise comparisons, are in [`results/leaderboard.json`](results/leaderboard.json).
 
+## Exploratory V2 development: stage profiles
+
+Two runs can both score 80 overall. One scores 80 at every stage. The other scores 100, 100, 20 and 100.
+To see which stage the average hides, run this offline from the repository root:
+
+```bash
+python3 -B -m surgboardbench.stages results/grades
+```
+
+The JSON lists runs alphabetically. Each stage covers the same 60 cases: 180 criteria weighted 2, 2 and 1
+per case, for 300 possible points. Scores use a 0 to 100 scale. `vs_previous` compares the current stage
+with the preceding one. It gives the mean difference in score points and counts cases that scored lower,
+equal or higher. `overall_minus_lowest` measures the gap from the overall score to the lowest stage mean.
+`lowest_stages` includes ties.
+
+The 95% intervals for stage means and adjacent differences use 10,000 percentile bootstrap samples
+(seed 20261125). Each draw keeps all four stages of a case together. The intervals are pointwise;
+the gap to the observed minimum is descriptive. Stages ask different questions, so a drop does not show
+that an earlier answer caused a later error. This analysis uses the published Test60 marks. It does not
+change the official scores or rankings.
+
 ## What a stage looks like
 
 Each model receives the case so far (earlier stages as text), the current stage's text and question, and the
